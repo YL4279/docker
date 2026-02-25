@@ -1,0 +1,166 @@
+$gold: var(--primary-gold);
+$black: #0b0b0b;
+
+.home-container {
+  background:linear-gradient(to bottom, rgba(0,0,0,.6)) ;
+  color: white;
+
+  /* HERO */
+  .hero-section {
+    height: 90vh;
+    background: url("/assets/images/home.png") center/cover no-repeat;
+    position: relative;
+
+    .hero-overlay {
+      background: linear-gradient(to bottom, rgba(74, 72, 72, 0.8), rgba(0,0,0,.6));
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 900px;
+
+      .exclusive-badge {
+        background: $gold;
+        color: black;
+        padding: 6px 18px;
+        border-radius: 20px;
+        font-weight: bold;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+
+        .highlight {
+          color: $gold;
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        opacity: .9;
+        margin: 1.5rem 0 2.5rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+      }
+    }
+  }
+
+  /* BUTTONS */
+  .gold-btn {
+    background: $gold !important;
+    color: black !important;
+    font-weight: bold;
+  }
+
+  .outline-btn {
+    border: 2px solid $gold !important;
+    color: $gold !important;
+  }
+
+  /* PRIZES */
+  .prizes-preview {
+    padding: 4rem 2rem;
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.2rem;
+      color: $gold;
+    }
+
+    .prize-card {
+      height: 360px;
+      border-radius: 16px;
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+      transition: .4s;
+      cursor: pointer;
+
+      &:hover {
+        transform: translateY(-10px);
+      }
+
+      &.highlight {
+        outline: 3px solid $gold;
+      }
+
+      .hot-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: $gold;
+        color: black;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-weight: bold;
+      }
+
+      .prize-info {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: linear-gradient(transparent, black);
+        padding: 25px;
+        text-align: center;
+
+        h3 {
+          margin-bottom: 10px;
+        }
+
+        button {
+          background: $gold;
+          border: none;
+          padding: 10px 22px;
+          border-radius: 8px;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: black;
+    display: flex;
+    justify-content: space-around;
+    padding: 3rem 1rem;
+
+    .stat {
+      text-align: center;
+
+      i {
+        font-size: 2rem;
+        color: $gold;
+      }
+
+      span {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: bold;
+      }
+
+      label {
+        opacity: .7;
+      }
+    }
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem !important;
+  }
+}

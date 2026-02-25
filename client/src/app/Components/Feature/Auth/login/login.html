@@ -1,0 +1,52 @@
+<p-toast></p-toast>
+<div class="luxury-login-container">
+
+    <div class="glass-card fade-in-up">
+
+        <div class="header-section">
+            <div class="icon-circle">
+                <i class="pi pi-user"></i>
+            </div>
+            <h1>היי, טוב לראות אותך שוב!</h1>
+            <p>הזן את פרטיך כדי להתחבר למכירה</p>
+        </div>
+
+        <form [formGroup]="frmLogin" (ngSubmit)="login()">
+
+            <div class="form-section flex flex-column gap-4">
+
+                <div>
+                    <span class="p-float-label">
+                        <input pInputText id="email" formControlName="email" class="luxury-input w-full"
+                            [ngClass]="{'ng-invalid ng-dirty': frmLogin.get('email')?.invalid && frmLogin.get('email')?.touched}" />
+                        <label for="email">כתובת אימייל</label>
+                    </span>
+                    <small *ngIf="frmLogin.get('email')?.invalid && frmLogin.get('email')?.touched"
+                        class="error-text fade-in">
+                        כתובת אימייל לא תקינה
+                    </small>
+                </div>
+
+                <div>
+                    <span class="p-float-label">
+                        <p-password id="password" formControlName="password" [toggleMask]="true" [feedback]="false"
+                            styleClass="w-full" inputStyleClass="luxury-input w-full"
+                            [ngClass]="{'ng-invalid ng-dirty': frmLogin.get('password')?.invalid && frmLogin.get('password')?.touched}">
+                        </p-password>
+                    </span>
+                    <small *ngIf="frmLogin.get('password')?.invalid && frmLogin.get('password')?.touched"
+                        class="error-text fade-in">
+                        חובה להזין סיסמה (מינימום 6 תווים)
+                    </small>
+                </div>
+
+                <button pButton label="כניסה למערכת" type="submit" class="gold-btn"
+                    [disabled]="frmLogin.invalid"></button>
+
+                <div class="links mt-4">
+                    <a routerLink="/register">אין לך חשבון? <span class="gold-text">הירשם עכשיו</span></a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

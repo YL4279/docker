@@ -1,0 +1,220 @@
+/* my-parchace.scss */
+
+// משתנים מקומיים לצבעים החדשים
+$gold-primary: #d4af37;
+$card-bg-light:  #f8f4e8 ;     // רקע כרטיס לבן
+$header-bg-light: #fcf9f4;    // רקע כותרת כרטיס אפרפר בהיר
+$text-dark: #212529;          // טקסט ראשי כהה
+$text-muted: #6c757d;         // טקסט משני אפור
+$border-color: #dee2e6;       // גבולות עדינים באפור
+
+.main-container {
+    padding: 20px;
+    direction: rtl;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 80vh;
+}
+
+// כותרת העמוד - נשארת בולטת על הרקע הכהה של העמוד
+.header-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    color:#d4af37; // זהב על רקע שחור
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.purchases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+// --- כרטיס הזמנה (שונה ללבן!) ---
+.order-card {
+    background: $card-bg-light; // <<< שינוי ללבן
+    border-radius: 16px;       // שמרתי גודל
+    overflow: hidden;
+    border: none;              // כרטיס נקי
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); // צל להפרדה מהרקע
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+}
+
+// כותרת הכרטיס (שונה לבהיר)
+.order-header {
+    background: $header-bg-light; // <<< אפור בהיר מאוד
+    padding: 15px 20px;          // שמרתי גודל
+    border-bottom: 1px solid $border-color;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    .header-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: $text-dark;   // <<< טקסט כהה
+            font-size: 0.95rem;
+
+            i {
+                color: $gold-primary !important;
+            }
+        }
+
+        .time-row {
+            color: $text-muted; // <<< טקסט אפור
+            font-size: 0.85rem;
+        }
+
+        .items-count {
+            font-size: 0.75rem;
+            color: $gold-primary; // זהב
+            background-color: #fff;
+            border: 1px solid $gold-primary;
+            padding: 2px 10px;
+            border-radius: 12px;
+            width: fit-content;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+    }
+
+    .header-total {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        
+        span:first-child { 
+             color: $text-muted !important; // <<< אפור
+             font-size: 0.85rem;
+        }
+        
+        span:last-child { 
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: $text-dark; // <<< מחיר בשחור/כהה
+        }
+    }
+}
+
+// רשימת פריטים (רקע לבן)
+.items-list {
+    padding: 15px;
+    flex-grow: 1;
+    background: $card-bg-light; // לבן
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.item-image {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f0f0f0; // <<< רקע בהיר לתמונה
+    border: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .placeholder-icon i {
+        color: #ccc;
+    }
+}
+
+.item-details {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.item-name {
+    margin: 0 0 6px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $text-dark; // <<< שם מוצר בשחור
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    
+    ::ng-deep .p-tag {
+        background: #e9ecef; // <<< תגית אפורה בהירה
+        color: $text-muted;  // <<< טקסט אפור
+        font-weight: normal;
+        padding: 2px 8px;
+    }
+    
+    .item-price {
+        color: $text-muted; // <<< מחיר יחידה באפור
+    }
+}
+
+.item-total {
+    font-weight: 700;
+    color: $gold-primary; // מחיר סופי בזהב
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+.separator-line {
+    height: 1px;
+    background: $border-color; // <<< קו מפריד אפור עדין
+    margin: 12px 0;
+}
+
+// מצב ריק
+.empty-state {
+    text-align: center;
+    padding: 4rem;
+    background: rgba(255, 255, 255, 0.05); // שקיפות עדינה על הרקע הכהה
+    border-radius: 20px;
+    border: 1px dashed rgba(255,255,255,0.2);
+    margin-top: 2rem;
+    color: #fff; // טקסט לבן כי זה מחוץ לכרטיס
+
+    i {
+        font-size: 4rem !important;
+        color: $gold-primary !important;
+        margin-bottom: 1rem;
+    }
+    
+    p {
+        color: #ccc;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-container { padding: 10px; }
+    .purchases-grid { grid-template-columns: 1fr; }
+}

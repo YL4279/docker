@@ -1,0 +1,249 @@
+<p-toast></p-toast>
+
+<div class="surface-ground min-h-screen dir-rtl">
+  <h2 class="text-center text-900 text-3xl font-bold mb-4 pt-4">💳 תשלום מאובטח</h2>
+  
+  <div class="payment-wrapper">
+    
+    <!-- Payment Form Card -->
+    <div class="payment-form-section">
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <i class="pi pi-credit-card"></i>
+            <h2>פרטי תשלום</h2>
+          </div>
+        </ng-template>
+
+        <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+          
+          <!-- Card Details Section -->
+          <div class="form-section">
+            <h3>פרטי כרטיס אשראי</h3>
+            
+            <div class="form-field">
+              <label for="cardNumber">מספר כרטיס אשראי *</label>
+              <input 
+                pInputText 
+                id="cardNumber" 
+                name="cardnumber"
+                formControlName="cardNumber" 
+                placeholder="1234 5678 9012 3456"
+                maxlength="16"
+                autocomplete="cc-number"
+                inputmode="numeric"
+                [class.field-invalid]="isFieldInvalid('cardNumber')"
+              />
+              @if(isFieldInvalid('cardNumber')) {
+                <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('cardNumber') }}</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="cardHolder">שם בעל הכרטיס *</label>
+              <input 
+                pInputText 
+                id="cardHolder" 
+                name="ccname"
+                formControlName="cardHolder" 
+                placeholder="שם מלא"
+                autocomplete="cc-name"
+                [class.field-invalid]="isFieldInvalid('cardHolder')"
+              />
+              @if(isFieldInvalid('cardHolder')) {
+                <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('cardHolder') }}</small>
+              }
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="expiryMonth">חודש תפוגה *</label>
+                <p-dropdown
+                  id="expiryMonth"
+                  formControlName="expiryMonth"
+                  [options]="months"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="חודש"
+                  [class.field-invalid]="isFieldInvalid('expiryMonth')"
+                ></p-dropdown>
+                @if(isFieldInvalid('expiryMonth')) {
+                  <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('expiryMonth') }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="expiryYear">שנת תפוגה *</label>
+                <p-dropdown
+                  id="expiryYear"
+                  formControlName="expiryYear"
+                  [options]="years"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="שנה"
+                  [class.field-invalid]="isFieldInvalid('expiryYear')"
+                ></p-dropdown>
+                @if(isFieldInvalid('expiryYear')) {
+                  <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('expiryYear') }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="cvv">CVV *</label>
+                <input 
+                  pInputText 
+                  id="cvv" 
+                  name="cvc"
+                  formControlName="cvv" 
+                  placeholder="123"
+                  maxlength="4"
+                  type="password"
+                  autocomplete="cc-csc"
+                  inputmode="numeric"
+                  [class.field-invalid]="isFieldInvalid('cvv')"
+                />
+                @if(isFieldInvalid('cvv')) {
+                  <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('cvv') }}</small>
+                }
+              </div>
+            </div>
+          </div>
+
+          <p-divider></p-divider>
+
+          <!-- Billing Information Section -->
+          <div class="form-section">
+            <h3>פרטי חיוב</h3>
+            
+            <div class="form-field">
+              <label for="billingAddress">כתובת למשלוח *</label>
+              <input 
+                pInputText 
+                id="billingAddress" 
+                name="address"
+                formControlName="billingAddress" 
+                placeholder="רחוב, מספר בית, עיר"
+                autocomplete="street-address"
+                [class.field-invalid]="isFieldInvalid('billingAddress')"
+              />
+              @if(isFieldInvalid('billingAddress')) {
+                <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('billingAddress') }}</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="email">דוא"ל *</label>
+              <input 
+                pInputText 
+                id="email" 
+                name="email"
+                type="email"
+                formControlName="email" 
+                placeholder="example@email.com"
+                autocomplete="email"
+                [class.field-invalid]="isFieldInvalid('email')"
+              />
+              @if(isFieldInvalid('email')) {
+                <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('email') }}</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="phone">טלפון *</label>
+              <input 
+                pInputText 
+                id="phone" 
+                name="tel"
+                formControlName="phone" 
+                placeholder="0501234567"
+                maxlength="10"
+                autocomplete="tel"
+                inputmode="tel"
+                [class.field-invalid]="isFieldInvalid('phone')"
+              />
+              @if(isFieldInvalid('phone')) {
+                <small class="error-message"><i class="pi pi-info-circle"></i> {{ getErrorMessage('phone') }}</small>
+              }
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <p-button 
+              type="submit" 
+              label="בצע תשלום" 
+              icon="pi pi-check"
+              [disabled]="isProcessing"
+              [loading]="isProcessing"
+              styleClass="p-button-success p-button-lg"
+            ></p-button>
+        
+            <p-button 
+              type="button" 
+              label="חזור לעגלה" 
+              icon="pi pi-arrow-right"
+              routerLink="/cart"
+              [disabled]="isProcessing"
+              styleClass="p-button-secondary p-button-lg"
+              [outlined]="true"
+            ></p-button>
+          </div>
+        </form>
+
+      </p-card>
+    </div>
+
+    <!-- Order Summary Card -->
+    <div class="order-summary-section">
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <i class="pi pi-shopping-cart"></i>
+            <h2>סיכום הזמנה</h2>
+          </div>
+        </ng-template>
+
+        @if(cartItems.length > 0) {
+          <div class="summary-items">
+            @for(item of cartItems; track item.id) {
+              <div class="summary-item">
+                <div class="item-details">
+                  <img [src]="item.giftImage || 'assets/placeholder.png'" [alt]="item.giftName" />
+                  <div class="item-info">
+                    <span class="item-name">{{ item.giftName }}</span>
+                    <span class="item-quantity">כמות: {{ item.quantity }}</span>
+                  </div>
+                </div>
+                <span class="item-price">{{ item.totalPrice }} ₪</span>
+              </div>
+            }
+          </div>
+
+          <p-divider></p-divider>
+
+          <div class="summary-total">
+            <span class="total-label">סה"כ לתשלום:</span>
+            <span class="total-amount">{{ totalAmount }} ₪</span>
+          </div>
+
+          <div class="secure-notice">
+            <i class="pi pi-lock"></i>
+            <span>תשלום מאובטח ומוצפן</span>
+          </div>
+        } @else {
+          <div class="empty-cart">
+            <i class="pi pi-shopping-cart"></i>
+            <p>העגלה ריקה</p>
+            <p-button 
+              label="חזור לקניות" 
+              icon="pi pi-arrow-right"
+              routerLink="/gifts"
+              styleClass="p-button-outlined"
+            ></p-button>
+          </div>
+        }
+
+      </p-card>
+    </div>
+
+  </div>
+</div>

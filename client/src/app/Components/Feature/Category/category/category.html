@@ -1,0 +1,79 @@
+<p-toast></p-toast>
+
+<div class="card p-4 surface-ground min-h-screen" dir="rtl">
+    
+    <div class="flex justify-content-between align-items-center mb-4">
+        <h1 class="text-900 text-3xl font-bold m-0">📂 ניהול קטגוריות</h1>
+        <button pButton label="הוסף קטגוריה" icon="pi pi-plus" 
+                class="p-button-success p-button-raised"
+                (click)="showAddDialog()">
+        </button>
+    </div>
+
+    <p-table [value]="categories" [tableStyle]="{ 'width': '850px', 'margin': '0 auto' }" 
+             styleClass="p-datatable-striped shadow-2 border-round">
+        
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 100px; text-align: center;">מזהה</th>
+                <th style="text-align: center;">שם הקטגוריה</th>
+                <th style="width: 150px; text-align: center;">פעולות</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-category>
+            <tr>
+                <td style="text-align: center;"><span class="font-bold text-500">#{{ category.id }}</span></td>
+                <td style="text-align: center;"><span class="font-medium">{{ category.name }}</span></td>
+                <td>
+                    <div class="flex gap-2 justify-content-center">
+                        <button pButton icon="pi pi-pencil" 
+                                class="p-button-rounded p-button-text p-button-info p-button-sm"
+                                pTooltip="ערוך"></button>
+                        <button pButton icon="pi pi-trash" 
+                                class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                                pTooltip="מחק"
+                                (click)="delete(category.id)"></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="3" class="text-center p-4 text-600">
+                    לא נמצאו קטגוריות במערכת. לחץ על "הוסף קטגוריה" כדי להתחיל.
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-dialog header="הוספת קטגוריה חדשה" 
+              [(visible)]="displayAddModal" 
+              [modal]="true" 
+              [style]="{ width: '400px' }" 
+              [draggable]="false" 
+              [resizable]="false">
+        
+        <div class="flex flex-column gap-3 pt-3">
+            <label for="catName" class="font-medium">שם הקטגוריה</label>
+            <input pInputText id="catName" [(ngModel)]="newCategoryName" 
+                   placeholder="הקלד כאן..." autofocus />
+            
+            <small *ngIf="!newCategoryName" class="text-500">נא להזין שם לקטגוריה</small>
+        </div>
+
+        <ng-template pTemplate="footer">
+            <button pButton label="ביטול" icon="pi pi-times" 
+                    class="p-button-text" 
+                    (click)="displayAddModal = false"></button>
+            
+            <button pButton label="שמור" icon="pi pi-check" 
+                    class="p-button-primary" 
+                    [disabled]="!newCategoryName"
+                    (click)="addCategory()"></button>
+        </ng-template>
+
+    </p-dialog>
+
+</div>

@@ -1,0 +1,116 @@
+<div dir="rtl" class="main-layout">
+  <header class="sticky-header">
+    <p-toolbar styleClass="nav-toolbar mb-0 shadow-2">
+      <div class="p-toolbar-group-start">
+          <h2 class="m-0 mr-3 cursor-pointer nav-logo" routerLink="/">
+              🎁 מכירה סינית
+          </h2>
+      </div>
+
+      <div class="p-toolbar-group-end gap-2">
+          @if(!authSrv.isLoggedIn() ){
+          <p-button label="הרשמה" icon="pi pi-user-plus" routerLink="/register" routerLinkActive="active-link" styleClass="p-button-text nav-btn"></p-button>
+          <p-button label="התחברות" icon="pi pi-sign-in" routerLink="/login" routerLinkActive="active-link" styleClass="p-button-text nav-btn"></p-button>
+      }@else{
+          <p-button
+           label="התנתקות" 
+           icon="pi pi-sign-out"
+            (click)="authSrv.logout()" 
+            styleClass="p-button-text nav-btn logout-btn" 
+            routerLink="/login">
+        </p-button>
+          @if(authSrv.isLoggedIn() && !authSrv.isAdmin()){
+          <p-button
+           label="עגלה"
+           icon="pi pi-shopping-cart" 
+           routerLink="/cart" 
+           routerLinkActive="active-link" 
+           styleClass="p-button-text nav-btn">
+          </p-button>
+          <p-button 
+           label="הזמנות שלי" 
+           icon="pi pi-list" 
+           routerLink="/my-purchases" 
+           routerLinkActive="active-link" 
+           styleClass="p-button-text nav-btn">
+          </p-button>  
+      }
+      }
+
+          @if(authSrv.isLoggedIn() && authSrv.isAdmin()){
+          <p-button label="מתנות וניהול" icon="pi pi-briefcase" (click)="toggleMenu($event)" styleClass="p-button-text nav-btn">
+              <i class="pi pi-angle-down mr-2"></i> 
+         </p-button>         
+          <p-button label="ניהול תורמים" icon="pi pi-users" routerLink="/donors" routerLinkActive="active-link" styleClass="p-button-text nav-btn"></p-button>
+          <p-button label="רכישות המערכת" icon="pi pi-table" routerLink="/purchases" routerLinkActive="active-link" styleClass="p-button-text nav-btn"></p-button>
+          <p-menu 
+             #managerMenu 
+             [model]="adminGiftMenu" 
+             [popup]="true" 
+             [appendTo]="'body'"
+             styleClass="gift-menu-custom">
+          </p-menu>
+        
+      }
+      <p-button label="קטלוג מתנות" icon="pi pi-gift" routerLink="/allGift" routerLinkActive="active-link" styleClass="p-button-text nav-btn"></p-button> 
+      
+      </div>
+    </p-toolbar>
+  </header>
+
+  <main class="page-content">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 2rem 1rem;">
+        <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <footer class="chinese-sale-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>🎁 מכירה סינית</h3>
+        <p>מערכת מתקדמת לניהול מכירות סיניות והגרלות מתנות</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon"><i class="pi pi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="pi pi-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="pi pi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="pi pi-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>קישורים מהירים</h4>
+        <ul class="footer-links">
+          <li><a routerLink="/">דף הבית</a></li>
+          <li><a routerLink="/allGift">מתנות</a></li>
+          @if(authSrv.isLoggedIn()){
+          <li><a routerLink="/cart">עגלה</a></li>
+          <li><a routerLink="/my-purchases">הזמנות שלי</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>צור קשר</h4>
+        <ul class="footer-contact">
+          <li><i class="pi pi-phone"></i> 052-123-4567</li>
+          <li><i class="pi pi-envelope"></i> info@chinesesale.co.il</li>
+          <li><i class="pi pi-map-marker"></i> ירושלים, ישראל</li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>שעות פעילות</h4>
+        <ul class="footer-hours">
+          <li>ראשון - חמישי: 9:00 - 18:00</li>
+          <li>שישי: 9:00 - 13:00</li>
+          <li>שבת: סגור</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 מכירה סינית. כל הזכויות שמורות.</p>
+      <p class="footer-powered">נבנה באהבה ❤️ למען קהילתנו</p>
+    </div>
+  </footer>
+</div>

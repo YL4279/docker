@@ -1,0 +1,138 @@
+<p-toast></p-toast>
+
+<div class="surface-ground min-h-screen">
+  <div class="page-header">
+    <div class="container">
+      <p-button 
+        label="חזרה לרשימת המתנות" 
+        icon="pi pi-arrow-right" 
+        iconPos="right"
+        severity="secondary"
+        styleClass="back-button"
+        (onClick)="goBack()"
+      />
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-container">
+      <p-progressSpinner styleClass="custom-spinner" />
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="error-container">
+      <div class="error-card">
+        <i class="pi pi-exclamation-triangle"></i>
+        <h2>{{ error() }}</h2>
+        <p-button 
+          label="חזרה לרשימת המתנות" 
+          (onClick)="goBack()"
+        />
+      </div>
+    </div>
+  }
+
+  <!-- Gift Details -->
+  @if (gift() && !loading()) {
+    <div class="product-container">
+      <div class="product-content">
+        
+        <!-- Left: Image Section -->
+        <div class="product-image-section">
+          <div class="main-image-wrapper">
+            <img 
+              [src]="gift()!.image" 
+              [alt]="gift()!.name"
+              class="main-image"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Product Details -->
+        <div class="product-details-section">
+          <!-- Product Title -->
+          <h1 class="product-title">{{ gift()!.name }}</h1>
+          
+          <!-- Category Badge -->
+          <div class="category-section">
+            <p-tag 
+              [value]="gift()!.categoryName || 'ללא קטגוריה'" 
+              severity="info"
+              styleClass="product-category"
+            />
+          </div>
+
+           <!-- Divider -->
+          <div class="divider"></div>
+
+          <!-- Product Description -->
+          <div class="product-description">
+            <h3 class="description-title">תיאור המוצר</h3>
+            <p class="description-text">{{ gift()!.description }}</p>
+          </div>
+
+          <!-- Pricing Section -->
+          <div class="pricing-section">
+            <div class="ticket-price-container">
+              <span class="price-label">מחיר כרטיס:</span>
+              <span class="ticket-price">₪{{ gift()!.ticketPrice }}</span>
+            </div>
+            <div class="gift-value">
+              <span class="value-label">שווי המתנה:</span>
+              <span class="value-price">₪{{ gift()!.price }}</span>
+            </div>
+          </div>
+
+          <!-- Product Info Table -->
+          <div class="product-info-table">
+            <div class="info-row">
+              <span class="info-label">תורם</span>
+              <span class="info-value">{{ gift()!.donorName || 'לא צוין' }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">משתתפים</span>
+              <span class="info-value">{{ gift()!.participantsCount || 0 }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">סטטוס</span>
+              <span class="info-value" [class.status-active]="!gift()!.winnerName" [class.status-raffled]="gift()!.winnerName">
+                {{ gift()!.winnerName ? 'הוגרל' : 'פעיל' }}
+              </span>
+            </div>
+            @if (gift()!.winnerName) {
+              <div class="info-row winner-row">
+                <span class="info-label">זוכה</span>
+                <span class="info-value winner-name-value">
+                  <i class="pi pi-trophy winner-trophy"></i>
+                  {{ gift()!.winnerName }}
+                </span>
+              </div>
+            }
+          </div>
+
+          <!-- Add to Cart / Winner Section -->
+          @if (!gift()!.winnerName) {
+            <div class="action-section">
+              <p-button 
+                label="הוסף לעגלה" 
+                icon="pi pi-shopping-cart"
+                styleClass="add-to-cart-primary"
+                (onClick)="addToCart()"
+              />
+            </div>
+          } @else {
+            <div class="winner-banner">
+              <i class="pi pi-check-circle"></i>
+              <span>המתנה הוגרלה</span>
+            </div>
+          }
+
+         
+        </div>
+      </div>
+    </div>
+  }
+</div>

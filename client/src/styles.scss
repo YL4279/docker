@@ -1,0 +1,670 @@
+/* You can add global styles to this file, and also import other style files */
+@import "primeflex/primeflex.css";
+
+/* 🎨 ELEGANT GOLD COLOR PALETTE */
+:root {
+  /* Gold Colors */
+  --primary-gold: #d4af37;
+  --primary-dark-gold: #b8941f;
+  --accent-gold: #f1c40f;
+  --light-gold: #f4e5b8;
+  --gold-light-bg: #fef3c7;
+  --gold-text-dark: #92400e;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #d4af37 0%, #f1c40ff8 100%);
+  --gradient-secondary: linear-gradient(135deg, #b8941f 0%, #d4af37 100%);
+  --gradient-tertiary: linear-gradient(135deg, #f1c40f 0%, #f4d03f 100%);
+  --gradient-cream: linear-gradient(to right, #ffffff, #fefbf3);
+  
+  /* Backgrounds */
+  --dark-bg: #0a0a0a;
+  --card-white: #ffffff;
+  --light-bg: #f8f9fa;
+  --cream-bg: #fefbf3;
+  
+  /* Text Colors */
+  --text-dark: #2c3e50;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted: #64748b;
+  --dark-text: #1e293b;
+  
+  /* Borders */
+  --border-light: #e2e8f0;
+  --border-gray: #e5e7eb;
+  --border-dark: #d1d5db;
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 20px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-gold-sm: 0 2px 8px rgba(212, 175, 55, 0.1);
+  --shadow-gold-md: 0 4px 12px rgba(212, 175, 55, 0.2);
+  --shadow-gold-lg: 0 4px 16px rgba(212, 175, 55, 0.3);
+  --shadow-gold-xl: 0 8px 24px rgba(212, 175, 55, 0.3);
+  
+  /* Hover Transform */
+  --hover-lift-sm: translateY(-2px);
+  --hover-lift-md: translateY(-4px);
+  
+  /* Status Colors */
+  --success-color: #059669;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+}
+
+/* 🎨 ELEGANT BACKGROUND */
+/* styles.scss */
+/* styles.scss */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #2e2d2d; /* שחור בסיס */
+
+    background-image: 
+        /* פס דק 1 (Vein) */
+        linear-gradient(116deg, transparent 42%, rgba(212, 175, 55, 0.1 ) 20%, transparent 44.5%),
+        /* פס דק 2 (Vein) */
+         linear-gradient(-120deg, transparent 60%, rgba(212, 175, 55, 0.1) 62%, transparent 64%),
+        // linear-gradient(-80deg, transparent 30%, rgba(212, 175, 55, 0.1) 62%, transparent 64%),
+        /* עשן זהב עליון מרוכז */
+        radial-gradient(circle at 17% 5%, rgba(184, 134, 11, 0.28) 0%, transparent 28%),
+        /* עשן זהב תחתון מרוכז */
+        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
+        /* עשן מרכזי עדין */
+
+    /* עשן מרכזי עדין */
+    radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 40%, #000000 100%);
+        // radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 40%, #000000 100%);
+        
+
+    background-attachment: fixed;
+    background-size: 150% 150%; /* מגדיל את הטקסטורה כדי שהפסים יראו אקראיים */
+}
+
+/* 🎁 Gift Menu Custom Styling - Global (for appendTo body) */
+.gift-menu-custom {
+  background: #1a1a1a !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3) !important;
+  padding: 0.5rem 0 !important;
+  z-index: 10000 !important;
+
+  .p-menuitem {
+    .p-menuitem-link {
+      background: transparent !important;
+      color: #ffffff !important;
+      padding: 0.75rem 1.5rem !important;
+      border-radius: 8px !important;
+      margin: 0.25rem 0.5rem !important;
+      transition: all 0.3s ease !important;
+
+      &:hover {
+        background: rgba(212, 175, 55, 0.2) !important;
+        color: #d4af37 !important;
+
+        .p-menuitem-icon {
+          color: #d4af37 !important;
+        }
+      }
+
+      .p-menuitem-icon {
+        color: #d4af37 !important;
+        margin-left: 0.75rem !important;
+        transition: color 0.3s ease !important;
+      }
+
+      .p-menuitem-text {
+        font-weight: 500 !important;
+        font-size: 0.95rem !important;
+      }
+    }
+
+    &.p-menuitem-active {
+      .p-menuitem-link {
+        background: rgba(212, 175, 55, 0.3) !important;
+        color: #d4af37 !important;
+      }
+    }
+  }
+}
+
+/* שכבת זכוכית (Glassmorphism) גלובלית אם תרצה */
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* 2. כרטיסים גלובליים - לבנים ומוארים (High Contrast) */
+.p-card, .card {
+  background: var(--card-white) !important;
+  color: var(--text-dark) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important; // צל עמוק שמבליט את הלבן מהרקע השחור
+  border: none !important;
+  
+  .p-card-title {
+      color: var(--text-dark) !important;
+      font-weight: 700;
+  }
+  
+  .p-card-subtitle {
+      color: var(--text-muted) !important;
+  }
+  
+  .p-card-content {
+      color: var(--text-dark) !important;
+  }
+}
+
+/* 3. שדות קלט (Inputs) - נקיים ובהירים */
+.p-inputtext, .p-dropdown, .p-inputnumber-input {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: var(--text-dark) !important;
+  border-radius: 8px !important;
+  padding: 0.8rem 1rem !important;
+  transition: all 0.3s ease;
+
+  &:enabled:focus {
+      background: #ffffff !important;
+      border-color: var(--primary-gold) !important;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2) !important;
+  }
+  
+  &::placeholder {
+      color: #94a3b8;
+  }
+}
+
+/* 🎯 DROPDOWN PANEL - Global Fix for Transparency */
+.p-dropdown-panel {
+  background: #ffffff !important;
+  border: 2px solid var(--primary-gold) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+  padding: 0.5rem 0 !important;
+  z-index: 1150 !important;
+
+  .p-dropdown-header {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 0.75rem 1rem !important;
+    
+    .p-dropdown-filter {
+      background: white !important;
+      border: 1px solid #e2e8f0 !important;
+      color: var(--text-dark) !important;
+    }
+  }
+
+  .p-dropdown-items-wrapper {
+    max-height: 300px !important;
+  }
+
+  .p-dropdown-items {
+    padding: 0.25rem !important;
+
+    .p-dropdown-item {
+      background: white !important;
+      color: var(--text-dark) !important;
+      padding: 0.75rem 1rem !important;
+      margin: 0.125rem 0.25rem !important;
+      border-radius: 8px !important;
+      transition: all 0.2s ease !important;
+      font-weight: 500 !important;
+
+      &:hover {
+        background: #fef3c7 !important;
+        color: var(--primary-dark-gold) !important;
+      }
+
+      &.p-highlight {
+        background: var(--gradient-primary) !important;
+        color: #000 !important;
+        font-weight: 600 !important;
+      }
+
+      &:focus {
+        outline: none !important;
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3) !important;
+      }
+    }
+
+    .p-dropdown-empty-message {
+      background: white !important;
+      color: var(--text-muted) !important;
+      padding: 1rem !important;
+      text-align: center !important;
+    }
+  }
+}
+
+/* 4. כפתורים - שדרוג לזהב יוקרתי */
+.p-button {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  
+  &.p-button-primary, &:not(.p-button-outlined):not(.p-button-text):not(.p-button-secondary):not(.p-button-danger) {
+      background: linear-gradient(135deg, #d4af37 0%, #c5a028 100%) !important;
+      border: none !important;
+      color: #000 !important; // טקסט שחור על זהב לקריאות
+      
+      &:hover {
+          background: linear-gradient(135deg, #e5c14d 0%, #d4af37 100%) !important;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4) !important;
+      }
+  }
+}
+
+/* 5. דיאלוגים (Popups) - לבנים */
+.p-dialog .p-dialog-content, 
+.p-dialog .p-dialog-header {
+    background: white !important;
+    color: var(--text-dark) !important;
+}
+
+/* התאמת כותרות שיהיו בהירות על הרקע הכהה (רק כשהן מחוץ לכרטיס) */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff; // ברירת מחדל לבנה לכותרות ראשיות בדף
+}
+
+/* בתוך כרטיסים הכותרות שחורות */
+.p-card h1, .p-card h2, .p-card h3, .card h2 {
+    color: var(--text-dark) !important;
+}
+
+.surface-ground {
+  background: linear-gradient(135deg, #f8f9fab5 0%, #fff9e6a4 50%, #f4e5b864 100%) !important;
+  background-attachment: fixed;
+}
+
+* {
+  transition: all 0.2s ease;
+}
+
+/* 🎴 CARD STYLES - CLEAN AND SHARP */
+.p-card {
+  transition: box-shadow 0.3s ease;
+  border-radius: 16px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-card:hover {
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25) !important;
+  border-color: #f4e5b8;
+}
+
+/* 🔘 BUTTON STYLES - CLEAN */
+.p-button {
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 0.75rem 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.p-button-primary {
+  background: var(--gradient-primary);
+  border: none;
+}
+
+.p-button-primary:hover {
+  background: #b8941f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+}
+
+.p-button-success {
+  background: var(--gradient-secondary);
+  border: none;
+}
+
+.p-button-success:hover {
+  background: #0d9488;
+}
+
+.p-button-warning {
+  background: #f59e0b;
+  border: none;
+}
+
+.p-button-danger {
+  background: #dc2626;
+  border: none;
+}
+
+/* 📝 INPUT STYLES - CLEAN AND SHARP */
+.p-inputtext, .p-dropdown, .p-inputnumber-input, .p-calendar input {
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  padding: 0.75rem 1rem;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.p-inputtext:focus, .p-dropdown:focus, .p-inputnumber-input:focus, .p-calendar input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  outline: none;
+}
+
+/* 🎬 TOOLBAR STYLING - CLEAN AND VISIBLE */
+.p-toolbar {
+  background: rgb(8, 8, 8);
+  border: none;
+  border-bottom: 2px solid  #d4af37;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 1rem 2rem;
+}
+
+.p-toolbar h2 {
+  color: #d4af37 !important;
+  font-weight: 800;
+}
+
+.p-toolbar .p-button-text {
+  color:#d4af37 !important;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  background: transparent !important;
+}
+
+.p-toolbar .p-button-text:hover {
+  background: #3d3c3b !important;
+  color: #d4af37 !important;
+}
+
+/* 🎨 CUSTOM SCROLLBAR - CLEAN */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f9f7f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 6px;
+  border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8941f;
+}
+
+/* 🏷️ TAGS - CLEAN */
+.p-tag {
+  border-radius: 20px;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+}
+
+/* 🎪 DIALOG - CLEAN AND PROFESSIONAL */
+.p-dialog {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid #e2e8f0 !important;
+  background: white !important;
+  overflow: hidden !important;
+  z-index: 1100 !important;
+}
+
+.p-dialog-header {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  border-radius: 14px 14px 0 0 !important;
+  padding: 1.5rem 2rem !important;
+  border-bottom: none !important;
+}
+
+.p-dialog-title {
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 1.3rem !important;
+}
+
+.p-dialog-header-icon {
+  color: white !important;
+  transition: all 0.2s ease;
+}
+
+.p-dialog-header-icon:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.p-dialog-content {
+  background: white !important;
+  padding: 2rem !important;
+  color: #1e293b !important;
+}
+
+.p-dialog-footer {
+  background: #f8fafc !important;
+  padding: 1.5rem 2rem !important;
+  border-radius: 0 0 14px 14px !important;
+  border-top: 2px solid #e2e8f0 !important;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.p-dialog-mask {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 1099 !important;
+}
+
+/* 🎯 TABLE STYLES - CLEAN */
+.p-datatable {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 2px solid #e2e8f0;
+}
+
+.p-datatable-thead > tr > th {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  font-weight: 700;
+  padding: 1rem !important;
+  border: none !important;
+}
+
+.p-datatable-tbody > tr {
+  transition: background 0.2s ease;
+}
+
+.p-datatable-tbody > tr:hover {
+  background: #f8fafc !important;
+}
+
+/* 🎨 SIMPLE ANIMATIONS */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* 🔔 P-TOAST NOTIFICATIONS - DARK LUXURY GOLD THEME */
+.p-toast {
+  opacity: 1 !important;
+  z-index: 9999 !important;
+}
+
+.p-toast .p-toast-message {
+  background: #1e1e1e !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 
+              0 0 20px rgba(212, 175, 55, 0.4) !important;
+  backdrop-filter: none !important;
+  margin: 0 0 1rem 0 !important;
+  opacity: 1 !important;
+}
+
+/* Success Toast */
+.p-toast .p-toast-message.p-toast-message-success {
+  background: #1e1e1e !important;
+  border-color: #d4af37 !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-success .p-toast-message-icon,
+.p-toast .p-toast-message.p-toast-message-success .p-toast-icon-close {
+  color: #d4af37 !important;
+}
+
+/* Info Toast */
+.p-toast .p-toast-message.p-toast-message-info {
+  background: #1e1e1e !important;
+  border-color: #d4af37 !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-info .p-toast-message-icon,
+.p-toast .p-toast-message.p-toast-message-info .p-toast-icon-close {
+  color: #d4af37 !important;
+}
+
+/* Warning Toast */
+.p-toast .p-toast-message.p-toast-message-warn {
+  background: #1e1e1e !important;
+  border-color: #f1c40f !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-warn .p-toast-message-icon,
+.p-toast .p-toast-message.p-toast-message-warn .p-toast-icon-close {
+  color: #f1c40f !important;
+}
+
+/* Error Toast */
+.p-toast .p-toast-message.p-toast-message-error {
+  background: #1e1e1e !important;
+  border-color: #dc2626 !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-error .p-toast-message-icon,
+.p-toast .p-toast-message.p-toast-message-error .p-toast-icon-close {
+  color: #dc2626 !important;
+}
+
+/* Text Content */
+.p-toast .p-toast-message .p-toast-message-content {
+  padding: 1.25rem !important;
+}
+
+.p-toast .p-toast-message .p-toast-message-text {
+  margin: 0 0 0 1rem !important;
+}
+
+.p-toast .p-toast-message .p-toast-summary {
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  font-size: 1.1rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.p-toast .p-toast-message .p-toast-detail {
+  color: #e0e0e0 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Icons */
+.p-toast .p-toast-message-icon {
+  font-size: 2rem !important;
+}
+
+.p-toast .p-toast-icon-close {
+  color: #d4af37 !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  transition: all 0.2s ease !important;
+  opacity: 1 !important;
+}
+
+.p-toast .p-toast-icon-close:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  color: #f1c40f !important;
+}
+
+/* Animation Enhancement */
+.p-toast-message-enter {
+  opacity: 1 !important;
+}
+
+.p-toast-message-leave {
+  opacity: 1 !important;
+}
+
+/* 🚨 הודעות שגיאה מותאמות ל-Dark Mode */
+.error-text {
+    color: #ff6b6b; /* אדום בהיר וזוהר */
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: block;
+    text-align: right;
+    font-weight: 500;
+    
+    &.fade-in {
+        animation: fadeIn 0.3s ease-in;
+    }
+}
+
+/* 📝 עיצוב שדה לא תקין */
+.ng-invalid.ng-dirty {
+    border-color: #ff6b6b !important;
+    box-shadow: 0 0 0 1px rgba(255, 107, 107, 0.3) !important;
+}
+
+/* PrimeNG Error Text Styling */
+.p-error,
+small.p-error {
+    color: #ff6b6b !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    display: block !important;
+    text-align: right !important;
+    margin-top: 0.5rem !important;
+}
+
+/* 🔘 ביטול ברירת המחדל המכוערת של הכפתור המנוטרל */
+.gold-btn:disabled,
+button:disabled,
+.p-button:disabled {
+    background: #444 !important;
+    color: #888 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 0.6 !important;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,53 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# Logs
+**/Logs/
+**/*.log
+
+# Reports
+**/Reports/
+
+# IDE and editor files
+**/.vs/
+**/.vscode/
+**/.idea/
+*.user
+*.suo
+*.cache
+
+# Database files
+**/*.mdf
+**/*.ldf
+
+# Test results
+**/TestResults/
+
+# NuGet
+**/*.nupkg
+**/.nuget/
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+**/*.md
+
+# Docker files
+**/DockerFile
+**/.dockerignore
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Test projects
+**/*Tests/
+**/*Test/

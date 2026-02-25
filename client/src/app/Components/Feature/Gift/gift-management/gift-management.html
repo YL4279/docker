@@ -1,0 +1,193 @@
+<p-toast></p-toast>
+<p-confirmDialog [style]="{width: '450px'}"></p-confirmDialog>
+
+<div class="card p-4 surface-ground min-h-screen" dir="rtl">
+
+    <h2 class="text-center text-900 text-3xl font-bold mb-4">🎁 ניהול מתנות</h2>
+
+    <p-toolbar styleClass="mb-4">
+        <ng-template pTemplate="left">
+            <button pButton pRipple label="מתנה חדשה" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()"></button>
+        </ng-template>
+        <ng-template pTemplate="right">
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" [(ngModel)]="filter.name" placeholder="חפש לפי שם מתנה..." (input)="loadGifts()" [ngModelOptions]="{standalone: true}" />
+            </span>
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-user"></i>
+                <input pInputText type="text" [(ngModel)]="filter.donor" placeholder="חפש לפי תורם..." (input)="loadGifts()" [ngModelOptions]="{standalone: true}" />
+            </span>
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-users"></i>
+                <p-inputNumber [(ngModel)]="filter.minPurchases" placeholder="מינימום רוכשים" (ngModelChange)="loadGifts()" [ngModelOptions]="{standalone: true}" [showButtons]="false" styleClass="compact-number"></p-inputNumber>
+            </span>
+            <button pButton icon="pi pi-times" label="נקה" class="p-button-outlined" (click)="clearSearch()"></button>
+        </ng-template>
+    </p-toolbar>
+
+    <p-table [value]="gifts" [rows]="10" [paginator]="true" [tableStyle]="{'min-width': '75rem'}"
+             [rowHover]="true" dataKey="id"
+             currentPageReportTemplate="מציג {first} עד {last} מתוך {totalRecords} מתנות" 
+             [showCurrentPageReport]="true">
+        
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 3rem">⬇️לרכישות</th>
+                <th pSortableColumn="name">שם <p-sortIcon field="name"></p-sortIcon></th>
+                <th>תמונה</th>
+                <th pSortableColumn="ticketPrice">מחיר כרטיס <p-sortIcon field="ticketPrice"></p-sortIcon></th>
+                <th pSortableColumn="price">שווי מתנה <p-sortIcon field="price"></p-sortIcon></th>
+                <th pSortableColumn="categoryName">קטגוריה <p-sortIcon field="categoryName"></p-sortIcon></th>
+                <th pSortableColumn="donorName">תורם <p-sortIcon field="donorName"></p-sortIcon></th>
+                <th>משתתפים</th>
+                <th>פעולות</th>
+            </tr>
+        </ng-template>
+        
+        <ng-template pTemplate="body" let-gift let-expanded="expanded">
+            <tr>
+                <td>
+                    <button type="button" pButton pRipple [pRowToggler]="gift"
+                        class="p-button-text p-button-rounded p-button-plain"
+                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+                        (click)="getPurchasesByGift(gift.id)"
+                        pTooltip="לחץ לצפייה ברוכשים" tooltipPosition="top"></button>
+                </td>
+                <td>{{gift.name}}</td>
+                <td><img [src]="gift.image" [alt]="gift.name" width="50" class="shadow-4" *ngIf="gift.image" /></td>
+                <td>{{gift.ticketPrice | currency:'ILS'}}</td>
+                <td>{{gift.price | currency:'ILS'}}</td>
+                <td>{{gift.categoryName}}</td>
+                <td>{{gift.donorName}}</td>
+                <td>{{gift.participantsCount}}</td>
+                <td>
+                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="editGift(gift)"></button>
+                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="deleteGift(gift.id)"></button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="rowexpansion" let-gift>
+            <tr>
+                <td colspan="9" style="background-color: #f8f9fa; padding: 0;">
+                    <div style="padding: 1.5rem; border-right: 4px solid #10b981;">
+                        <div style="display: flex; align-items: center; margin-bottom: 1rem; gap: 0.5rem;">
+                            <i class="pi pi-users" style="color: #10b981; font-size: 1.2rem;"></i>
+                            <h5 style="margin: 0; color: #374151; font-weight: 600;">
+                                רוכשים של {{gift.name}}
+                            </h5>
+                        </div>
+                        
+                        <div *ngIf="isLoadingPurchases(gift.id)" style="text-align: center; padding: 2rem;">
+                            <i class="pi pi-spin pi-spinner" style="font-size: 2rem; color: #6366f1;"></i>
+                            <p style="margin-top: 0.5rem; color: #6b7280;">טוען רוכשים...</p>
+                        </div>
+
+                        <div *ngIf="!isLoadingPurchases(gift.id) && getGiftPurchasers(gift.id)?.purchasers && getGiftPurchasers(gift.id)?.purchasers!.length > 0">
+                            <div class="purchasers-grid">
+                                <div *ngFor="let purchaser of getGiftPurchasers(gift.id)?.purchasers" class="purchaser-card">
+                                    <div class="purchaser-icon">
+                                        <i class="pi pi-user"></i>
+                                    </div>
+                                    <div class="purchaser-details">
+                                        <div class="purchaser-name">{{purchaser.name}}</div>
+                                        <div class="purchaser-contact">{{purchaser.email}}</div>
+                                        <div class="purchaser-stats">
+                                            <span class="stat-item">🎟️ {{purchaser.totalTickets}} כרטיסים</span>
+                                            <span class="stat-item">💰 ₪{{purchaser.totalSpent}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="!isLoadingPurchases(gift.id) && (!getGiftPurchasers(gift.id)?.purchasers || getGiftPurchasers(gift.id)?.purchasers!.length === 0)" style="text-align: center; padding: 2rem; color: #6b7280;">
+                            <i class="pi pi-inbox" style="font-size: 2rem; opacity: 0.5;"></i>
+                            <p style="margin-top: 0.5rem;">לא נמצאו רוכשים למתנה זו</p>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog [(visible)]="giftDialog" [style]="{width: '500px'}" [header]="dialogHeader" [modal]="true" 
+          styleClass="p-fluid" dir="rtl">
+    <ng-template pTemplate="content">
+        
+        <form [formGroup]="frmGift">
+
+            <div class="field mb-3">
+                <label for="name">שם המתנה</label>
+                <input type="text" pInputText id="name" formControlName="name" required autofocus />
+            </div>
+
+            <div class="field mb-3">
+                <label for="description">תיאור</label>
+                <textarea id="description" pInputTextarea formControlName="description" rows="3"></textarea>
+            </div>
+
+            <div class="field mb-3">
+                <label for="ticketPrice">מחיר כרטיס</label>
+                <p-inputNumber id="ticketPrice" formControlName="ticketPrice" mode="currency" currency="ILS" locale="he-IL"></p-inputNumber>
+            </div>
+            
+            <div class="field mb-3">
+                <label for="price">שווי שוק</label>
+                <p-inputNumber id="price" formControlName="price" mode="currency" currency="ILS" locale="he-IL"></p-inputNumber>
+            </div>
+
+            <div class="field mb-3">
+                <label for="image">כתובת תמונה (URL)</label>
+                <input type="text" pInputText id="image" formControlName="image" />
+            </div>
+
+            <div class="field mb-3">
+                <label for="donorId">תורם</label>
+                <p-dropdown
+                  id="donorId"
+                  formControlName="donorId"
+                  [options]="donors"
+                  optionLabel="firstName"
+                  optionValue="id"
+                  placeholder="בחר תורם"
+                  [showClear]="true"
+                  [filter]="true"
+                  filterBy="firstName,lastName,email"
+                  appendTo="body"
+                >
+                  <ng-template let-donor pTemplate="selectedItem">
+                    <div style="font-weight: 500;">{{donor.firstName}} {{donor.lastName}}</div>
+                  </ng-template>
+                  <ng-template let-donor pTemplate="item">
+                    <div class="flex flex-column" style="gap: 0.25rem;">
+                      <div style="font-weight: 600; color: #1f2937;">{{donor.firstName}} {{donor.lastName}}</div>
+                      <div style="font-size: 0.85rem; color: #6b7280;">{{donor.email}}</div>
+                    </div>
+                  </ng-template>
+                </p-dropdown>
+            </div>
+
+            <div class="field mb-3">
+                <label for="categoryId">קטגוריה</label>
+                <p-dropdown
+                  id="categoryId"
+                  formControlName="categoryId"
+                  [options]="categories"
+                  optionLabel="name"
+                  optionValue="id"
+                  placeholder="בחר קטגוריה"
+                  [showClear]="true"
+                  appendTo="body"
+                ></p-dropdown>
+            </div>
+
+        </form>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="ביטול" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton pRipple label="שמור" icon="pi pi-check" class="p-button-text" (click)="saveGift()" [disabled]="frmGift.invalid"></button>
+    </ng-template>
+</p-dialog>

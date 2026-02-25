@@ -1,0 +1,84 @@
+<p-toast></p-toast>
+
+<div class="cart-container dir-rtl">
+  
+  <h1>עגלת הקניות שלך</h1>
+
+  @if(cartSrvc.cartItems().length > 0) {
+    
+    <div class="cart-list-wrapper">
+      <p-table [value]="cartSrvc.cartItems()">
+        
+        <ng-template pTemplate="header">
+          <tr>
+            <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item>
+          <tr>
+            <td>
+              <img [src]="item.giftImage || 'assets/placeholder.png'" [alt]="item.giftName" class="product-image" />
+            </td>
+            
+            <td>
+                <span class="font-bold">{{ item.giftName }}</span>
+                </td>
+            
+            <td>{{ item.pricePerTicket }} ₪</td>
+            
+            <td>
+              <p-inputNumber 
+                [ngModel]="item.quantity" 
+                [showButtons]="true" 
+                buttonLayout="horizontal" 
+                inputId="horizontal" 
+                spinnerMode="horizontal" 
+                [step]="1"
+                [min]="1"
+                inputStyleClass="w-3rem text-center"
+                decrementButtonClass="p-button-secondary"
+                incrementButtonClass="p-button-secondary"
+                incrementButtonIcon="pi pi-minus" 
+                decrementButtonIcon="pi pi-plus"
+                (ngModelChange)="updatateCartItem({ giftId: item.id, quantity: $event||1 })">
+              </p-inputNumber>
+            </td>
+
+            <td>{{ item.totalPrice }} ₪</td>
+
+            <td>
+              <p-button 
+                icon="pi pi-trash" 
+                [rounded]="true" 
+                [text]="true" 
+                severity="danger" 
+                (onClick)="removeCartItem(item.id)"
+                pTooltip="הסר מהעגלה"
+                tooltipPosition="top">
+              </p-button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="footer">
+          <tr>
+            <td colspan="4">סה"כ לתשלום:</td>
+            <td colspan="2">{{ cartSrvc.totalCartPrice() }} ₪</td>
+          </tr>
+        </ng-template>
+
+      </p-table>
+    </div>
+
+    <div class="checkout-btn-container">
+      <p-button label="המשך לתשלום בטוח" icon="pi pi-lock" routerLink="/payment"></p-button>
+    </div>
+
+  } @else {
+    <div class="flex flex-column align-items-center justify-content-center p-5 border-round surface-card" style="background: rgba(255,255,255,0.05); border: 1px dashed #444;">
+      <i class="pi pi-shopping-cart text-6xl text-primary mb-3" style="color: #d4af37"></i>
+      <span class="text-xl text-white font-medium">העגלה שלך ריקה</span>
+      <p-button label="חזור לקטלוג" icon="pi pi-arrow-right" styleClass="mt-3" [link]="true" routerLink="/allGift"></p-button>
+    </div>
+  }
+</div>

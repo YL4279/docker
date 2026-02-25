@@ -1,0 +1,364 @@
+@use "sass:color";
+
+// --- משתנים לעיצוב יוקרתי ---
+$card-bg: #ffffff;        // כרטיס לבן
+$gold-primary: #d4af37;   // זהב קלאסי
+$gold-hover: #b4932a;     // זהב כהה
+$text-main: #2d3436;      // טקסט כהה בתוך הכרטיס
+$text-light: #636e72;     // טקסט משני
+$input-bg: #f5f6fa;       // רקע אפרפר בהיר לשדות
+$border-color: #dcdde1;   // מסגרת עדינה
+$error-color: #d39400;    // כתום-נחשת יוקרתי (במקום אדום)
+
+// תיקון גלובלי לזליגת רוחב
+* {
+  box-sizing: border-box;
+}
+
+// Surface background is now handled by surface-ground class
+.dir-rtl {
+  padding: 2rem 1rem;
+  direction: rtl;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+
+  .payment-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+
+    @media (max-width: 960px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// --- עיצוב הכרטיסים ---
+::ng-deep .p-card {
+  background: $card-bg !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+  border: 1px solid #e9ecef;
+  overflow: visible !important;
+
+  .p-card-body {
+    padding: 2.5rem;
+  }
+  
+  .p-card-content {
+    padding: 0;
+  }
+}
+
+// כותרות
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba($gold-primary, 0.2);
+
+  i {
+    font-size: 1.4rem;
+    color: $gold-primary;
+    background: rgba($gold-primary, 0.1);
+    padding: 0.6rem;
+    border-radius: 50%;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $text-main;
+  }
+}
+
+// --- עיצוב הטופס ---
+.payment-form-section {
+  
+  h3 {
+    font-size: 1rem;
+    color: $text-main;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .form-field {
+    margin-bottom: 1.5rem;
+    width: 100%;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: $text-main;
+      font-weight: 600; // מעט מודגש לקריאות טובה
+      font-size: 0.9rem;
+    }
+
+    // --- עיצוב האינפוטים והדרופדאון ---
+    ::ng-deep .p-inputtext,
+    ::ng-deep .p-dropdown {
+      width: 100%;
+      max-width: 100%;
+      background: $input-bg;
+      border: 1px solid $border-color;
+      color: $text-main;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      height: 48px;
+      box-sizing: border-box;
+
+      &:hover {
+        background: color.adjust($input-bg, $lightness: -3%);
+        border-color: #b2bec3;
+      }
+
+      // בפוקוס - מסגרת זהובה
+      &:focus, &.p-focus {
+        background: #ffffff;
+        border-color: $gold-primary;
+        box-shadow: 0 0 0 4px rgba($gold-primary, 0.15); // צל זהב רחב יותר
+      }
+
+      // שדה לא תקין - מסגרת רגילה (לא אדומה!)
+      &.field-invalid {
+        border-color: $border-color;
+        background: #fff; 
+        
+        &:focus {
+            border-color: $gold-primary; 
+        }
+      }
+    }
+
+    // תיקון ספציפי ל-Dropdown
+    ::ng-deep .p-dropdown {
+      display: flex;
+      align-items: center;
+      
+      .p-dropdown-label {
+        color: $text-main;
+      }
+
+      .p-dropdown-panel {
+        background: #ffffff;
+        border: 1px solid #dfe6e9;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        
+        .p-dropdown-items .p-dropdown-item {
+          color: $text-main;
+          padding: 0.75rem 1rem;
+          
+          &:hover, &.p-highlight {
+            background: rgba($gold-primary, 0.1);
+            color: $gold-hover;
+          }
+        }
+      }
+    }
+
+    // הודעת שגיאה - צבע כתום/זהב במקום אדום
+    .error-message {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: $error-color; // השינוי המבוקש
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      font-weight: 500;
+      
+      i { 
+        font-size: 0.9rem; 
+        color: $error-color;
+      }
+    }
+  }
+
+  // --- שורת חודש / שנה / CVV ---
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; 
+    gap: 1rem;
+    width: 100%;
+    
+    @media (max-width: 550px) {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field {
+        margin-bottom: 0;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid #ecf0f1;
+
+    ::ng-deep .p-button {
+      flex: 1;
+      height: 52px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      
+      // כפתור תשלום מוזהב
+      &.p-button-success {
+        background: $gold-primary;
+        border: none;
+        color: #ffffff;
+        box-shadow: 0 4px 15px rgba($gold-primary, 0.4);
+        
+        &:hover {
+          background: $gold-hover;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba($gold-primary, 0.5);
+        }
+      }
+
+      // כפתור חזרה
+      &.p-button-secondary {
+        background: #ffffff;
+        border: 1px solid #dfe6e9;
+        color: $text-light;
+        
+        &:hover {
+          background: #f5f6fa;
+          color: $text-main;
+          border-color: #b2bec3;
+        }
+      }
+    }
+  }
+}
+
+// --- סיכום הזמנה ---
+.order-summary-section {
+  position: sticky;
+  top: 2rem;
+
+  ::ng-deep .p-card {
+    background:  $card-bg !important;
+  }
+
+  .summary-items {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+    padding-left: 0.5rem;
+
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-thumb { 
+        background: #dfe6e9; 
+        border-radius: 3px; 
+    }
+  }
+
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f1f2f6;
+
+    &:last-child { border: none; }
+
+    .item-details {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      img {
+        width: 64px;
+        height: 64px;
+        border-radius: 8px;
+        object-fit: cover;
+        background: #f5f6fa;
+        border: 1px solid #eee;
+      }
+
+      .item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        
+        .item-name {
+          font-weight: 600;
+          color: $text-main;
+          font-size: 1rem;
+        }
+        
+        .item-quantity {
+          font-size: 0.85rem;
+          color: $text-light;
+        }
+      }
+    }
+
+    .item-price {
+      font-weight: 700;
+      color: $text-main;
+      font-size: 1.1rem;
+    }
+  }
+
+  .summary-total {
+    background: #fff;
+    border: 2px solid $gold-primary;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba($gold-primary, 0.1);
+
+    .total-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: $text-main;
+    }
+
+    .total-amount {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: $gold-primary;
+    }
+  }
+
+  .secure-notice {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    color: #b89600; // ירוק מנטה יוקרתי
+    font-size: 0.9rem;
+    background: #faf9ef;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    
+    i { font-size: 1.1rem; }
+  }
+}
+
+// הפרדה
+::ng-deep .p-divider {
+  margin: 2rem 0;
+  &:before { border-top-color: #ecf0f1; }
+}
+
+.dir-rtl {
+  direction: rtl;
+  text-align: right;
+}

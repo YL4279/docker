@@ -1,0 +1,78 @@
+<div class="main-container">
+  <h2 class="header-title">ההזמנות שלי</h2>
+
+  @if (groupedPurchases && groupedPurchases.length > 0) {
+    
+    <div class="purchases-grid">
+      @for (group of groupedPurchases; track group.id) {
+        
+        <div class="order-card shadow-2">
+          
+          <div class="order-header">
+            
+            <div class="header-info">
+              <div class="info-row">
+                <i class="pi pi-calendar text-primary"></i>
+                <span class="font-bold"> {{ group.date | date: 'dd/MM/yyyy' }}</span>
+              </div>
+              
+              <div class="info-row time-row">
+                <i class="pi pi-clock text-500"></i>
+                <span> {{ group.date | date: 'HH:mm' }} </span>
+              </div>
+
+              <div class="items-count mt-1">
+                {{ group.totalQuantity }} פריטים
+              </div>
+            </div>
+
+            <div class="header-total">
+              <span class="text-sm font-normal text-600">סה"כ:</span>
+              <span>{{ group.totalAmount | currency:'ILS':'symbol':'1.0-0' }}</span>
+            </div>
+          </div>
+
+          <div class="items-list">
+            @for (item of group.items; track item.id) {
+              <div class="item-row">
+                
+                <div class="item-image">
+                  @if (item.giftImage) {
+                    <img [src]="item.giftImage" [alt]="item.giftName">
+                  } @else {
+                    <div class="placeholder-icon"><i class="pi pi-gift"></i></div>
+                  }
+                </div>
+
+                <div class="item-details">
+                  <h4 class="item-name">{{ item.giftName }}</h4>
+                  <div class="item-meta">
+                    <p-tag [value]="'כמות: ' + item.quantity" severity="secondary"></p-tag>
+                    <span class="item-price">
+                       {{ item.pricePerTicket | currency:'ILS':'symbol':'1.0-0' }} ליח'
+                    </span>
+                  </div>
+                </div>
+
+                <div class="item-total">
+                  {{ item.totalPrice | currency:'ILS':'symbol':'1.0-0' }}
+                </div>
+              </div>
+              
+              @if (!$last) {
+                 <div class="separator-line"></div>
+              }
+            }
+          </div>
+
+        </div>
+      }
+    </div>
+
+  } @else {
+    <div class="empty-state">
+      <i class="pi pi-shopping-bag" style="font-size: 3rem; color: #ccc;"></i>
+      <p>לא נמצאו רכישות.</p>
+    </div>
+  }
+</div>

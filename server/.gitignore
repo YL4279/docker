@@ -1,0 +1,51 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+*.vspscc
+*.vssscc
+*.psess
+*.vsp
+*.vspx
+*.sap
+*.tlh
+*.tlb
+*.tli
+*.ilk
+*.pdb
+*.dll
+*.exe
+*.nupkg
+*.snupkg
+
+# Visual Studio
+.vs/
+.vscode/
+*.code-workspace
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs
+Logs/
+*.log
+
+# Reports
+Reports/
+
+# Database files
+*.mdf
+*.ldf
+
+# Environment variables (sensitive data)
+.env
+
+# Docker
+docker-compose.override.yml

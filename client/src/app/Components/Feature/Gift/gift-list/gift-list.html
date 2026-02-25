@@ -1,0 +1,107 @@
+<p-toast></p-toast>
+
+<div class="gift-list-container px-4 py-5 md:px-6 lg:px-8 fade-in" dir="rtl">
+
+    <div class="text-center mb-5 gift-list-header">
+        <div class="gift-list-title text-5xl font-bold mb-3">🎁 הקטלוג המלא</div>
+        <div class="text-white text-xl font-medium sT">הזדמנות לזכות בפרסים מדהימים בתרומה קטנה</div>
+    </div>
+
+    <div class="gift-filter-compact p-4 mb-5" dir="rtl">
+        <div class="flex align-items-center justify-content-between mb-3">
+            <div class="text-xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-filter filter-icon-compact"></i>
+                <span>סינון מתקדם</span>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 align-items-end">
+            <div class="flex-1" style="min-width: 200px;">
+                <label for="category" class="block text-sm font-medium mb-2">קטגוריה</label>
+                <span class="p-input-icon-left w-full">
+                    <i class="pi pi-gift"></i>
+                    <input id="category" type="text" pInputText [(ngModel)]="myFilter.category"
+                        placeholder="חפש לפי קטגוריה..." class="w-full">
+                </span>
+            </div>
+
+            <div class="flex-1" style="min-width: 150px;">
+                <label for="ticketPrice" class="block text-sm font-medium mb-2">מחיר מקסימלי</label>
+                <p-inputNumber id="ticketPrice" [(ngModel)]="myFilter.ticketPrice" placeholder="0"
+                    inputId="minPurchases" styleClass="w-full" class="w-full block"></p-inputNumber>
+            </div>
+
+            <div class="flex gap-2">
+                <button pButton icon="pi pi-times" class="p-button-outlined p-button-secondary compact-btn"
+                    pTooltip="נקה" (click)="clearFilter()"></button>
+                <button pButton icon="pi pi-search" class="p-button-primary compact-btn" pTooltip="סנן"
+                    (click)="getAll()"></button>
+            </div>
+        </div>
+    </div>
+
+    @if (gifts.length === 0) {
+    <div class="text-center mt-5">
+        <div class="empty-state-card p-6 shadow-2 border-round-xl inline-block">
+            <i class="pi pi-search text-6xl mb-4 empty-state-icon"></i>
+            <div class="text-2xl font-bold empty-state-text">לא נמצאו מתנות להצגה</div>
+        </div>
+    </div>
+    }
+    @else {
+    <div class="grid">
+        @for (gift of gifts; track $index) {
+        <div class="col-12 md:col-6 lg:col-4 xl:col-3 p-3 fade-in">
+
+            <p-card class="gift-card" styleClass="h-full flex flex-column justify-content-between"
+                [style]="{'cursor': 'pointer'}">
+
+                <ng-template pTemplate="header">
+                    <div class="gift-image-overlay" (click)="viewGift(gift.id)">
+                        <img [src]="gift.image ? gift.image :'https://via.placeholder.com/400x300?text=Gift'"
+                            [alt]="gift.name" class="gift-image">
+
+                        <div class="absolute top-0 left-0 m-3 z-1">
+                            <p-tag class="gift-price-tag" [value]="'שווי: ' + gift.price + ' ₪'"></p-tag>
+                        </div>
+                    </div>
+                </ng-template>
+
+                <div class="flex flex-column gap-3 mb-3" (click)="viewGift(gift.id)" style="cursor: pointer;">
+
+                    <div class="gift-category flex align-items-center gap-2">
+                        <i class="pi pi-tag"></i>
+                        <span class="font-semibold">{{ gift.categoryName }}</span>
+                    </div>
+
+                    <div class="gift-name">{{ gift.name }}</div>
+
+                    <div class="gift-ticket-price flex justify-content-between align-items-center">
+                        <span>מחיר כרטיס:</span>
+                        <span class="font-bold text-xl">{{ gift.ticketPrice }}₪</span>
+                    </div>
+
+   
+                </div>
+
+                @if(isRaffleed(gift)) {
+                <div class="gift-winner-bar flex align-items-center gap-3 p-3 border-round mt-2">
+                    <i class="pi pi-crown gift-winner-icon text-xl"></i>
+                    <span class="font-bold">הזוכה המאושר: {{ gift.winnerName }}</span>
+                </div>
+                }
+                @else{
+
+                <ng-template pTemplate="footer">
+                    <button pButton pRipple label="לרכישת כרטיס" icon="pi pi-shopping-cart"
+                        class="gift-buy-button w-full" (click)="addToCart({ giftId: gift.id, quantity: 1 })"
+                        [disabled]="isRaffleed(gift)">
+                    </button>
+                </ng-template>}
+
+            </p-card>
+        </div>
+        }
+    </div>
+    }
+</div>

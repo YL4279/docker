@@ -1,0 +1,173 @@
+$gold: #d4af37;
+$gold-glow: #f1c40f;
+
+:host ::ng-deep {
+
+    .luxury-login-container {
+        min-height: 100vh;
+        height: auto; 
+        padding: 3rem 1rem; // הוספתי עוד קצת ריווח למעלה/למטה כדי שיהיה מקום לשגיאות
+        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+
+        &::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+    }
+
+    .glass-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 500px;
+        // חשוב: הורדתי padding כדי שיהיה יותר מקום, והשתמשתי ב-gap ב-flexbox
+        padding: 2rem 2.5rem !important; 
+        
+        background: rgba(20, 20, 20, 0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        
+        box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        text-align: center;
+        margin: auto;
+    }
+
+    .header-section {
+        margin-bottom: 1.5rem; // הקטנתי רווח
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem; // הקטנתי רווח
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            
+            i { font-size: 1.8rem; color: $gold; }
+        }
+
+        h1 { color: white; font-size: 1.8rem; font-weight: 700; margin: 0; }
+        p { color: #888; margin: 0; font-size: 0.9rem; }
+    }
+
+    // --- התיקון הגדול לאינפוטים ---
+    .field { margin-bottom: 1.2rem; min-height: 80px; } // שומר מקום קבוע כדי למנוע קפיצות אם יש שגיאה
+
+    .p-inputtext, .p-password input {
+        background: rgba(0, 0, 0, 0.3) !important;
+        // מגדיר גבול קבוע של 1 פיקסל תמיד - כדי שלא ישתנה הגודל
+        border: 1px solid rgba(255, 255, 255, 0.1) !important; 
+        border-radius: 12px !important;
+        padding: 0.8rem 1rem !important;
+        color: white !important;
+        width: 100%;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+        box-sizing: border-box; // חשוב מאוד!
+
+        &:focus {
+            // לא משנים את רוחב ה-border!
+            border-color: $gold !important;
+            // משתמשים ב-box-shadow כדי ליצור אשליה של עובי, זה לא תופס מקום
+            box-shadow: 0 0 0 1px $gold !important; 
+            background: rgba(0, 0, 0, 0.5) !important;
+        }
+    }
+    
+    // תיקון למצב שגיאה שלא ישנה גודל
+    .p-inputtext.ng-invalid.ng-dirty, 
+    .p-password.ng-invalid.ng-dirty .p-inputtext {
+        border-color: #ffb74d !important;
+        // שימוש ב-Shadow במקום Border עבה
+        box-shadow: 0 0 0 1px #ffb74d !important; 
+    }
+
+    .p-password { width: 100%; }
+
+    // Floating Labels Fix
+    .p-float-label label {
+        color: #aaa !important;
+        right: 0.8rem; 
+        transition: all 0.2s;
+    }
+
+    .p-float-label input:focus ~ label,
+    .p-float-label input.p-filled ~ label {
+        top: -0.7rem;
+        font-size: 0.75rem;
+        color: $gold !important;
+        background: #181818;
+        padding: 0 6px;
+        border-radius: 4px;
+        right: 0.5rem;
+    }
+
+    // הודעות שגיאה
+    .error-text {
+        color: #ffb74d;
+        font-size: 0.8rem;
+        margin-top: 4px;
+        text-align: right;
+        display: block;
+        position: absolute; // מונע דחיפה של האלמנטים הבאים
+        width: 100%;
+    }
+
+    .gold-btn {
+        width: 100%;
+        margin-top: 1rem;
+        background: linear-gradient(135deg, $gold 0%, #b8860b 100%) !important;
+        border: none !important;
+        color: #000 !important;
+        font-weight: 800 !important;
+        padding: 0.9rem !important;
+        font-size: 1.1rem !important;
+        border-radius: 50px !important;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+        }
+    }
+
+    .links {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: #aaa;
+        a { text-decoration: none; color: inherit; }
+        .gold-text { color: $gold; font-weight: 700; margin-right: 5px; }
+    }
+    
+    // תיקון אייקון עין
+    .p-password .p-icon, .p-password .pi-eye, .p-password .pi-eye-slash {
+        color: #d4af37 !important;
+    }
+    
+    .fade-in-up { animation: fadeInUp 0.6s ease-out; }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}

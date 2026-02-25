@@ -1,0 +1,256 @@
+/* 🎁 DONOR - GOLD THEME DESIGN */
+
+.donor-container {
+    padding: 2rem;
+    animation: containerAppear 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes containerAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+// 👤 Donor card with colorful design
+:host ::ng-deep {
+    .donor-card {
+        background: var(--card-white);
+        border-radius: var(--border-radius-xl);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 2px solid var(--border-light);
+        box-shadow: 0 4px 16px rgba(212, 175, 55, 0.12);
+        position: relative;
+        overflow: hidden;
+        animation: cardSlideIn 0.6s ease-out;
+        transition: all 0.3s ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        &:hover {
+            transform: var(--hover-lift-md);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+            border-color: var(--primary-gold);
+        }
+    }
+
+    // 📊 Statistics cards with gradient
+    .stat-card {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 2rem;
+        border-radius: var(--border-radius-xl);
+        text-align: center;
+        box-shadow: var(--shadow-gold-lg);
+        animation: statPop 0.5s ease-out both;
+        position: relative;
+        overflow: hidden;
+
+        &:nth-child(2) {
+            background: var(--gradient-secondary);
+            animation-delay: 0.1s;
+        }
+
+        &:nth-child(3) {
+            background: linear-gradient(135deg, var(--primary-gold), #f4d03f);
+            animation-delay: 0.2s;
+        }
+
+        &:nth-child(4) {
+            background: var(--gradient-tertiary);
+            animation-delay: 0.3s;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+    }
+
+    // 📋 Donor list table
+    .p-datatable {
+        .p-datatable-tbody > tr {
+            animation: rowFadeIn 0.6s ease-out both;
+            transition: all 0.3s ease;
+
+            @for $i from 1 through 20 {
+                &:nth-child(#{$i}) {
+                    animation-delay: #{$i * 0.04}s;
+                }
+            }
+
+            &:hover {
+                background: linear-gradient(90deg,
+                    rgba(212, 175, 55, 0.05),
+                    rgba(241, 196, 15, 0.08)) !important;
+                transform: translateX(5px);
+                box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        .donor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-gold);
+            object-fit: cover;
+        }
+    }
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes statPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes rowFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.donor-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-xl);
+    font-weight: 700;
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-gold-lg);
+}
+
+// 🎁 Donations Expansion Section
+.donations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.donation-card {
+    background: var(--card-white);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--border-gray);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+
+    &:hover {
+        transform: var(--hover-lift-sm);
+        box-shadow: var(--shadow-gold-md);
+        border-color: var(--primary-gold);
+    }
+
+    .donation-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .donation-details {
+        flex: 1;
+        min-width: 0;
+
+        .donation-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .donation-price {
+            color: var(--success-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+// 🔍 Toolbar Filters - Compact Design
+:host ::ng-deep {
+    .p-toolbar {
+        .p-input-icon-left {
+            input {
+                padding: 0.5rem 0.5rem 0.5rem 2.5rem;
+                font-size: 0.85rem;
+                width: 180px;
+            }
+            
+            i {
+                font-size: 0.85rem;
+            }
+        }
+
+        button {
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+        }
+    }
+}

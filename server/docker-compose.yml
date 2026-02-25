@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: chinese-sale-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=${DB_SA_PASSWORD:-YourStrong@Password123}
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - chinese-sale-network
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $${SA_PASSWORD} -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: chinese-sale-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - chinese-sale-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - redis_data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: server/DockerFile
+    container_name: chinese-sale-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=ChineseSale@Secure123
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=ChineseSale;User Id=sa;Password=${DB_SA_PASSWORD:-YourStrong@Password123};TrustServerCertificate=True;MultipleActiveResultSets=true
+      - Redis__ConnectionString=redis:6379
+      - JWT__Key=${JWT_SECRET_KEY}
+      - JWT__Issuer=${JWT_ISSUER:-ChineseSaleServer}
+      - JWT__Audience=${JWT_AUDIENCE:-ChineseSaleClient}
+      - EmailSettings__SenderEmail=${EMAIL_SENDER}
+      - EmailSettings__SenderPassword=${EMAIL_PASSWORD}
+      - EmailSettings__Host=${EMAIL_HOST:-smtp.gmail.com}
+      - EmailSettings__Port=${EMAIL_PORT:-587}
+    ports:
+      - "7263:443"
+      - "5000:80"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - chinese-sale-network
+    volumes:
+      - ./https:/https:ro
+      - ./server/Logs:/app/Logs
+      - ./server/Reports:/app/Reports
+
+networks:
+  chinese-sale-network:
+    driver: bridge
+
+volumes:
+  sqlserver_data:
+  redis_data:

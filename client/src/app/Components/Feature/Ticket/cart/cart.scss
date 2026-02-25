@@ -1,0 +1,263 @@
+$gold-primary: #d4af37;
+$dark-bg: #121212;
+$card-bg: #1e1e1e;
+
+:host ::ng-deep {
+
+    .cart-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+        direction: rtl;
+        font-family: 'Segoe UI', sans-serif;
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: $gold-primary;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+    }
+
+    // --- שבירת מבנה הטבלה ---
+    .p-datatable {
+        background: transparent;
+
+        // 1. העלמת הכותרות (הכי חשוב למניעת מראה טבלה)
+        .p-datatable-thead {
+            display: none !important;
+        }
+
+        // 2. הפיכת הגוף למכל לכרטיסים
+        .p-datatable-tbody {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; // רווח בין הכרטיסים
+        }
+
+        // 3. הפיכת כל שורה לכרטיס (Flex Container)
+        .p-datatable-tbody > tr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+            background: $card-bg;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 4px solid $gold-primary; // פס זהב בצד
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+
+           transition: transform 0.2s, border-color 0.2s;
+
+            &:hover {
+                // ביטלתי את הרקע הלבן! נשאר כהה
+                background:  rgb(69, 66, 60) !important; 
+                
+                // רק המסגרת מוארת בזהב
+                border-color: rgba(212, 175, 55, 0.5); 
+                
+                // הרמה קלה
+                transform: translateY(-2px);
+            }
+            // ביטול עיצובי טבלה ברירת מחדל
+            td {
+                border: none !important;
+                padding: 0 !important;
+                display: block; // תאים הופכים לבלוקים
+            }
+        }
+        
+        // --- עיצוב העמודות בתוך הכרטיס ---
+        
+        // עמודה 1: תמונה
+        .p-datatable-tbody > tr > td:nth-child(1) {
+            flex-shrink: 0;
+            margin-left: 20px;
+            
+            .product-image {
+                width: 100px; // תמונה גדולה יותר
+                height: 100px;
+                object-fit: cover;
+                border-radius: 8px;
+                border: 1px solid #333;
+            }
+        }
+
+        // עמודה 2: שם ותיאור (תופס את כל המקום הפנוי)
+        .p-datatable-tbody > tr > td:nth-child(2) {
+            flex-grow: 1;
+            text-align: right;
+            padding-left: 20px !important;
+            
+            .font-bold {
+                font-size: 1.4rem; // כותרת גדולה
+                color: #fff;
+                margin-bottom: 0.5rem;
+                display: block;
+            }
+            
+            // תוספת קטנה לתיאור אם קיים
+            .description-text {
+                color: #888;
+                font-size: 0.9rem;
+            }
+        }
+
+        // עמודה 3: מחיר יחידה
+        .p-datatable-tbody > tr > td:nth-child(3) {
+            color: #888;
+            font-size: 1rem;
+            margin-left: 30px;
+            white-space: nowrap;
+            
+            &::before {
+                content: 'מחיר ליח\': ';
+                font-size: 0.8rem;
+                opacity: 0.7;
+            }
+        }
+
+        // עמודה 4: כמות (Input)
+        .p-datatable-tbody > tr > td:nth-child(4) {
+            margin-left: 30px;
+        }
+
+        // עמודה 5: סה"כ מחיר (מודגש)
+        .p-datatable-tbody > tr > td:nth-child(5) {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: $gold-primary;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        // עמודה 6: כפתור מחיקה
+        .p-datatable-tbody > tr > td:nth-child(6) {
+            margin-right: 10px;
+        }
+        
+        // --- פוטר (סה"כ לתשלום) ---
+        .p-datatable-tfoot {
+            margin-top: 2rem;
+            display: block;
+            
+            tr {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: rgba(212, 175, 55, 0.1); // רקע זהוב עדין
+                padding: 1.5rem;
+                border-radius: 12px;
+                border: 1px solid $gold-primary;
+                
+                td {
+                    border: none;
+                    padding: 0;
+                    color: white;
+                }
+                
+                // טקסט "סה"כ לתשלום"
+                td:first-child {
+                    font-size: 1.5rem;
+                    font-weight: 300;
+                }
+                
+                // המחיר הסופי
+                td:nth-child(2) {
+                    font-size: 2rem;
+                    font-weight: 800;
+                    color: $gold-primary;
+                    text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+                }
+            }
+        }
+    }
+
+    // --- עיצוב קומפוננטות פנימיות ---
+
+    // Input Number
+    .p-inputnumber {
+        border: 1px solid #444;
+        border-radius: 8px;
+        overflow: hidden;
+
+        .p-inputtext {
+            background: #2b2b2b;
+            color: $gold-primary;
+            border: none;
+            width: 3.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .p-inputnumber-button {
+            background: #333;
+            color: #c6bbbb;
+            border: none;
+            width: 2.5rem;
+            
+            &:hover {
+                background: $gold-primary;
+                color: black;
+            }
+        }
+    }
+
+    // כפתור מחיקה
+    .p-button.p-button-danger {
+        color:  $gold-primary;
+        &:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+    }
+
+    // כפתור תשלום
+    .checkout-btn-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 2rem;
+        
+        .p-button {
+            background: linear-gradient(135deg, $gold-primary, #b8860b);
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            color: black;
+            font-weight: 800;
+            
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            }
+        }
+    }
+    
+    // רספונסיביות למובייל
+    @media (max-width: 768px) {
+        .p-datatable-tbody > tr {
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .p-datatable-tbody > tr > td {
+            margin: 5px 0 !important;
+            padding: 0 !important;
+            width: 100%; // כל אלמנט שורה נפרדת
+            text-align: center !important;
+        }
+        
+        // סידור מחדש
+        .p-datatable-tbody > tr > td:nth-child(1) { order: 1; } // תמונה
+        .p-datatable-tbody > tr > td:nth-child(2) { order: 2; margin-bottom: 10px !important; } // שם
+        .p-datatable-tbody > tr > td:nth-child(3) { order: 3; } // מחיר יחיד
+        .p-datatable-tbody > tr > td:nth-child(4) { order: 4; margin: 15px 0 !important; } // כמות
+        .p-datatable-tbody > tr > td:nth-child(5) { order: 5; font-size: 1.5rem !important; } // סה"כ
+        .p-datatable-tbody > tr > td:nth-child(6) { order: 6; } // מחיקה
+    }
+}

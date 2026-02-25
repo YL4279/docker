@@ -1,0 +1,7 @@
+HTTP/1.1 400 Bad Request
+Content-Type: application/problem+json; charset=utf-8
+Date: Tue, 03 Feb 2026 00:41:58 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"$":["'\\' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 0 | BytePositionInLine: 1."],"userDTO":["The userDTO field is required."]},"traceId":"00-caf385028bebf1d52d3b48ae4b9b6b36-a71c8fc12f4a695b-00"}

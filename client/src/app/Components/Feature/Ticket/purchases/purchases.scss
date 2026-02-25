@@ -1,0 +1,465 @@
+/* 🎫 PURCHASES - GOLD THEME DESIGN */
+
+.purchases-container {
+    padding: 1rem;
+    background: transparent;
+    animation: containerLoad 1s ease-out;
+}
+
+// 📅 Date Group Styling
+.date-group {
+    margin-bottom: 1.5rem;
+}
+
+.date-header {
+    background: var(--gradient-cream);
+    color: var(--text-primary);
+    padding: 0.6rem 1rem;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 0;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--primary-gold);
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    i {
+        font-size: 0.9rem;
+        color: var(--primary-gold);
+    }
+
+    .group-count {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--gold-text-dark);
+        background: var(--gold-light-bg);
+        padding: 0.25rem 0.6rem;
+        border-radius: 12px;
+        border: 1px solid var(--primary-gold);
+    }
+}
+
+.date-group .purchase-card {
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 0;
+}
+
+@keyframes containerLoad {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// 🎴 Purchase history card
+:host ::ng-deep {
+    .purchase-card {
+        background: var(--card-white);
+        border-radius: var(--border-radius-md);
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        border: 0.5px solid var(--border-light);
+        box-shadow: var(--shadow-gold-sm);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        &:hover {
+            transform: var(--hover-lift-sm);
+            box-shadow: var(--shadow-gold-md);
+            border-color: var(--primary-gold);
+        }
+    }
+
+    // 📊 Purchase status badge
+    .status-badge {
+        display: inline-block;
+        padding: 0.6rem 1.3rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+        &.status-completed {
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            color: white;
+        }
+
+        &.status-pending {
+            background: linear-gradient(135deg, #f59e0b, #eab308);
+            color: white;
+        }
+
+        &.status-cancelled {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        &.status-processing {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: white;
+        }
+    }
+
+    // 🎫 Ticket card in purchases
+    .ticket-card {
+        background: linear-gradient(135deg, #d4af37, #f4d03f);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 16px;
+        margin: 1rem 0;
+        box-shadow: var(--shadow-gold-lg);
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+        }
+
+        .ticket-number {
+            font-size: 2rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+    }
+
+// 📋 Purchases Table Styling
+:host ::ng-deep {
+    .p-datatable {
+        .p-datatable-thead > tr > th {
+            background: linear-gradient(to bottom, var(--cream-bg), var(--card-white));
+            color: var(--text-primary);
+            font-weight: 700;
+            padding: 0.6rem 0.75rem;
+            border: none;
+            border-bottom: 2px solid var(--primary-gold);
+            font-size: 0.85rem;
+
+            .header-content {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.3rem;
+            }
+        }
+
+        .p-datatable-tbody > tr {
+            transition: all 0.3s ease;
+            border-bottom: 0.5px solid var(--border-gray);
+
+            &:hover {
+                background: linear-gradient(90deg, rgba(212, 175, 55, 0.05), rgba(244, 208, 63, 0.08)) !important;
+                transform: translateX(2px);
+            }
+
+            > td {
+                padding: 0.6rem 0.75rem;
+                vertical-align: middle;
+                font-size: 0.85rem;
+            }
+        }
+    }
+}
+
+// Table Cell Styling
+.purchase-id {
+    font-weight: 700;
+    color: var(--primary-gold);
+    font-size: 0.85rem;
+}
+
+.gift-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.gift-thumbnail {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+}
+
+.gift-thumbnail-placeholder {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+        color: #9ca3af;
+        font-size: 1rem;
+    }
+}
+
+.gift-name-cell {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 0.85rem;
+}
+
+.buyer-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+
+    i {
+        color: var(--primary-gold);
+        font-size: 0.8rem;
+    }
+}
+
+.contact-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.contact-item {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    i {
+        font-size: 0.7rem;
+        color: var(--primary-gold);
+    }
+}
+
+.quantity-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-light-bg), #fde68a);
+    color: var(--gold-text-dark);
+    border: 1.5px solid var(--primary-gold);
+    padding: 0.3rem 0.7rem;
+    border-radius: 16px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-gold-sm);
+}
+
+.price-cell {
+    font-weight: 600;
+    color: #059669;
+    font-size: 0.85rem;
+}
+
+.total-price-cell {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #059669;
+}
+
+.date-cell {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+// Empty State
+.empty-message-cell {
+    padding: 0 !important;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: #9ca3af;
+    background: white;
+    border-radius: 12px;
+
+    i {
+        font-size: 3rem;
+        margin-bottom: 0.75rem;
+        opacity: 0.5;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        color: #6b7280;
+        margin: 0.75rem 0 0.4rem;
+    }
+
+    p {
+        font-size: 0.9rem;
+        margin: 0;
+    }
+}
+
+// Table Summary
+.table-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--gradient-cream);
+    color: var(--text-primary);
+    border-radius: 8px;
+    border: 2px solid var(--primary-gold);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.summary-item {
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    i {
+        font-size: 1rem;
+        color: var(--primary-gold);
+    }
+
+    &.total-revenue {
+        font-size: 1rem;
+        color: var(--gold-text-dark);
+
+        i {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+        }
+    }
+}
+
+    // 💰 Total amount display
+    .total-amount {
+        background: linear-gradient(135deg, #d4af37, #f4d03f);
+        color: white;
+        padding: 1.25rem;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: var(--shadow-gold-lg);
+
+        .amount-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .amount-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+    }
+}
+
+@keyframes cardFlyIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes purchaseRowAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// 📱 Responsive
+@media (max-width: 768px) {
+    .purchases-container {
+        padding: 0.75rem;
+    }
+
+    .total-amount .amount-value {
+        font-size: 2rem;
+    }
+    
+    .date-header {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+
+        .header-left {
+            font-size: 0.85rem;
+        }
+
+        .group-count {
+            font-size: 0.75rem;
+        }
+    }
+
+    .table-summary {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.8rem;
+    }
+}
+
+// PrimeNG Toolbar Compact Styling
+:host ::ng-deep {
+    .p-toolbar {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem !important;
+    }
+
+    .p-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .p-inputtext {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .p-dropdown {
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,116 @@
+<p-toast></p-toast>
+
+<div class="raffle-container surface-ground min-h-screen" dir="rtl">
+    <div class="raffle-header">
+        <h2 class="text-900 text-3xl font-bold"><i class="pi pi-trophy header-icon"></i> 🎲 ניהול הגרלות</h2>
+        <p style="font-size: 0.95rem; color: #6b7280;">הגרלת מתנות עבור רוכשי כרטיסים</p>
+    </div>
+
+    <p-toolbar styleClass="mb-4">
+        <ng-template pTemplate="left">
+            <button pButton label="רענן רשימה" icon="pi pi-refresh" class="p-button-outlined" (click)="getAll()"></button>
+            <button pButton label="הורד דוח Excel" icon="pi pi-file-excel" class="p-button-success mr-2" (click)="generateReport()" pTooltip="הורדת דוח מפורט של כל הזוכים בפורמט Excel"></button>
+        </ng-template>
+        <ng-template pTemplate="right">
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" [(ngModel)]="myFilter.name" placeholder="חפש לפי שם מתנה..." />
+            </span>
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-user"></i>
+                <input pInputText type="text" [(ngModel)]="myFilter.donor" placeholder="חפש לפי תורם..." />
+            </span>
+            <button pButton icon="pi pi-filter" label="סנן" class="p-button-info" (click)="getAll()"></button>
+        </ng-template>
+    </p-toolbar>
+
+    <div class="mb-3" style="background: white; padding: 1rem; border-radius: 8px;">
+        <strong>סה"כ מתנות: {{gifts.length}}</strong>
+    </div>
+
+    <div class="gifts-grid">
+        <div *ngFor="let gift of gifts" class="gift-card-wrapper">
+            <div class="gift-card" [class.already-raffled]="gift.winnerName" [class.raffling]="rafflingGiftId === gift.id">
+                
+                <!-- Gift Image -->
+                <div class="gift-image-wrapper">
+                    
+                    <!-- Raffle Animation Overlay -->
+                    <div class="raffle-overlay" *ngIf="rafflingGiftId === gift.id">
+                        <div class="raffle-animation">
+                            <div class="slot-machine">
+                                <div class="slot-reel">
+                                    <i class="pi pi-user"></i>
+                                    <i class="pi pi-users"></i>
+                                    <i class="pi pi-star"></i>
+                                    <i class="pi pi-trophy"></i>
+                                </div>
+                            </div>
+                            <div class="raffle-text">מגריל...</div>
+                        </div>
+                    </div>
+                    <img *ngIf="gift.image" [src]="gift.image" [alt]="gift.name" class="gift-image" />
+                    <div *ngIf="!gift.image" class="no-image-placeholder">
+                        <i class="pi pi-image"></i>
+                        <span>אין תמונה</span>
+                    </div>
+                    <div class="status-badge" *ngIf="gift.winnerName">
+                        <i class="pi pi-check-circle"></i>
+                        <span>הוגרל</span>
+                    </div>
+                    <span class="category-tag">{{gift.categoryName}}</span>
+                </div>
+
+                <!-- Gift Details -->
+                <div class="gift-details">
+                    <h3 class="gift-name">{{gift.name}}</h3>
+                        
+                        <div class="gift-info-grid">
+                            <div class="info-item">
+                                <span class="info-label">שווי:</span>
+                                <span class="info-value">{{gift.price | currency:'ILS'}}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">מחיר כרטיס:</span>
+                                <span class="info-value">{{gift.ticketPrice | currency:'ILS'}}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">תורם:</span>
+                                <span class="info-value">{{gift.donorName}}</span>
+                            </div>
+                            <div class="info-item participants-count">
+                                <span class="info-label">משתתפים:</span>
+                                <span class="info-value">{{gift.participantsCount}}</span>
+                            </div>
+                        </div>
+
+                        <!-- Winner Display -->
+                        <div class="winner-display" *ngIf="gift.winnerName">
+                            <i class="pi pi-trophy"></i>
+                            <span>הזוכה: <strong>{{gift.winnerName}}</strong></span>
+                        </div>
+
+                        <!-- Raffle Button -->
+                        <button 
+                            pButton 
+                            pRipple 
+                            [label]="rafflingGiftId === gift.id ? 'מגריל...' : (gift.winnerName ? 'כבר הוגרל' : 'בצע הגרלה')" 
+                            [icon]="rafflingGiftId === gift.id ? 'pi pi-spin pi-spinner' : (gift.winnerName ? 'pi pi-check' : 'pi pi-play')"
+                            [class]="gift.winnerName ? 'p-button-success w-full' : 'p-button-primary w-full'"
+                            [disabled]="!!gift.winnerName || rafflingGiftId !== null"
+                            (click)="performRaffle(gift.id)"
+                            [pTooltip]="gift.winnerName ? 'מתנה זו כבר הוגרלה' : (gift.participantsCount === 0 ? 'אין משתתפים להגרלה' : 'לחץ להגרלת המתנה')"
+                            tooltipPosition="top">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        <div *ngIf="gifts.length === 0" class="empty-state">
+            <i class="pi pi-inbox"></i>
+            <h3>אין מתנות להצגה</h3>
+            <p>לא נמצאו מתנות במערכת</p>
+        </div>
+    </div>
+    
+</div>

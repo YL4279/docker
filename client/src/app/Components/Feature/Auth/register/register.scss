@@ -1,0 +1,194 @@
+$gold: #d4af37;
+$gold-glow: #f1c40f;
+
+:host ::ng-deep {
+
+    .luxury-login-container {
+        // --- התיקון לחיתוך ---
+        min-height: 100vh; // גובה מינימלי במקום גובה קבוע
+        height: auto;      // מאפשר גלילה אם הטופס ארוך
+        padding: 2rem 1rem; // ריווח כדי שהכרטיס לא יידבק לקצוות
+        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        // overflow: hidden;  <-- מחקתי את זה כדי לאפשר גלילה!
+
+        /* אפקט אור ברקע */
+        &::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+    }
+
+    // --- הכרטיס ---
+    .glass-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 500px; // הרחבתי קצת להרשמה שיהיה אוויר
+        padding: 2.5rem 3rem !important; // ריווח פנימי מאוזן
+        
+        background: rgba(20, 20, 20, 0.75); // קצת יותר כהה לקריאות
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        
+        box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        text-align: center;
+        margin: auto; // מוודא מירכוז
+    }
+
+    // --- כותרת ואייקון ---
+    .header-section {
+        margin-bottom: 2rem;
+
+        .icon-circle {
+            width: 70px; // הקטנתי טיפה כדי לחסוך מקום לגובה
+            height: 70px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            
+            i { font-size: 1.8rem; color: $gold; }
+        }
+
+        h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem 0;
+        }
+
+        p { color: #888; margin: 0; font-size: 0.9rem; }
+    }
+
+    // --- עיצוב אינפוטים ---
+    .field { margin-bottom: 1.5rem; } // רווח בין שדות
+
+    .p-inputtext, .p-password input {
+        background: rgba(0, 0, 0, 0.3) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px !important;
+        padding: 0.9rem 1rem !important;
+        color: white !important;
+        width: 100%;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+
+        &:focus {
+            border-color: $gold !important;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15) !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+        }
+    }
+    
+    // סיסמה תופסת רוחב מלא
+    .p-password { width: 100%; }
+
+    // --- Floating Labels ---
+    .p-float-label label {
+        color: #aaa !important;
+        right: 0.8rem; 
+        transition: all 0.2s;
+    }
+
+    .p-float-label input:focus ~ label,
+    .p-float-label input.p-filled ~ label {
+        top: -0.8rem;
+        font-size: 0.8rem;
+        color: $gold !important;
+        background: #181818; // רקע כהה כדי להסתיר את הקו
+        padding: 0 6px;
+        border-radius: 4px;
+        right: 0.5rem;
+    }
+
+    // --- כפתור ---
+    .gold-btn {
+        width: 100%;
+        margin-top: 1.5rem;
+        background: linear-gradient(135deg, $gold 0%, #b8860b 100%) !important;
+        border: none !important;
+        color: #000 !important;
+        font-weight: 800 !important;
+        padding: 1rem !important;
+        font-size: 1.1rem !important;
+        border-radius: 50px !important;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+        }
+    }
+    // 1. צבע הטקסט של הודעת השגיאה
+    // צובע את האייקון (SVG או i) בזהב
+    .p-password .p-icon, 
+    .p-password .pi-eye, 
+    .p-password .pi-eye-slash {
+        color: #d4af37 !important; /* זהב */
+        transition: color 0.3s;
+    }
+
+    // בהובר - הופך ללבן וגדל מעט
+    .p-password .p-icon-wrapper:hover .p-icon,
+    .p-password .p-icon-wrapper:hover .pi {
+        color: #ffffff !important;
+        transform: scale(1.1);
+        cursor: pointer;
+    }
+
+    /* --- תיקון צבעי הולידציה (שלא יהיה אדום רגיל) --- */
+    
+    // 1. צבע הטקסט של השגיאה
+    .error-text, .p-error {
+        color: #ffb74d !important; /* כתום-זהב יוקרתי */
+        font-weight: 500;
+    }
+
+    // 2. מסגרת השדה כשאין ולידציה
+    .p-inputtext.ng-invalid.ng-dirty, 
+    .p-password.ng-invalid.ng-dirty .p-inputtext {
+        border-color: #ffb74d !important; 
+        box-shadow: 0 0 0 1px rgba(255, 183, 77, 0.2) !important;
+        background-image: none !important; // מסיר את ה-X האדום של הדפדפן
+    }
+
+
+   
+
+    .links {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: #aaa;
+        
+        a { text-decoration: none; color: inherit; }
+        .gold-text { color: $gold; font-weight: 700; margin-right: 5px; }
+    }
+    
+    .fade-in-up { animation: fadeInUp 0.6s ease-out; }
+    
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}

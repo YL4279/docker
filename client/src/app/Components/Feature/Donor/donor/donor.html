@@ -1,0 +1,149 @@
+<p-toast></p-toast>
+<p-confirmDialog [style]="{width: '450px'}" rejectLabel="לא" acceptLabel="כן"></p-confirmDialog>
+
+<div class="card p-4 surface-ground min-h-screen" dir="rtl">
+
+    <h2 class="text-center text-900 text-3xl font-bold mb-4">👥 ניהול תורמים</h2>
+
+    <p-toolbar styleClass="mb-4">
+        <ng-template pTemplate="left">
+            <button pButton pRipple label="הוסף תורם חדש" icon="pi pi-plus" class="p-button-success mr-2"
+                (click)="openNew()"></button>
+        </ng-template>
+        <ng-template pTemplate="right">
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" [(ngModel)]="myFilter.name" placeholder="חפש לפי שם..." (input)="getAll()" />
+            </span>
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-at"></i>
+                <input pInputText type="text" [(ngModel)]="myFilter.email" placeholder="חפש לפי אימייל..." (input)="getAll()" />
+            </span>
+            <span class="p-input-icon-left mr-2">
+                <i class="pi pi-gift"></i>
+                <input pInputText type="text" [(ngModel)]="myFilter.giftname" placeholder="חפש לפי מתנה..." (input)="getAll()" />
+            </span>
+            <button pButton icon="pi pi-times" label="נקה" class="p-button-outlined" (click)="clearSearch()"></button>
+        </ng-template>
+    </p-toolbar>
+
+
+    <p-table [value]="donors" [tableStyle]="{'min-width': '50rem'}" [paginator]="true" [rows]="5"
+        [rowsPerPageOptions]="[5, 10, 20]" dataKey="id">
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 3rem">⬇️לתרומות</th>
+                <th>מזהה</th>
+                <th>ת.ז</th>
+                <th>שם פרטי</th>
+                <th>שם משפחה</th>
+                <th>טלפון</th>
+                <th>אימייל</th>
+                <th>מספר תרומות</th>
+                <th>פעולות</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-donor let-expanded="expanded">
+            <tr>
+                <td>
+                    <button type="button" pButton pRipple [pRowToggler]="donor"
+                        class="p-button-text p-button-rounded p-button-plain"
+                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+                        pTooltip="לחץ לצפייה בתרומות" tooltipPosition="top"></button>
+                </td>
+                <td>{{donor.id}}</td>
+                <td>{{donor.identityNumber}}</td>
+                <td>{{donor.firstName}}</td>
+                <td>{{donor.lastName}}</td>
+                <td>{{donor.phone}}</td>
+                <td>{{donor.email}}</td>
+                <td>
+                    <span class="p-badge p-badge-info" style="font-size: 0.9rem; padding: 0.4rem 0.6rem;">
+                        {{donor.donations?.length || 0}} תרומות
+                    </span>
+                </td>
+                <td>
+                    <button pButton icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2"
+                        (click)="editDonor(donor)" pTooltip="ערוך" tooltipPosition="top"></button>
+                    <button pButton icon="pi pi-trash" class="p-button-rounded p-button-warning"
+                        (click)="delete(donor.id)" pTooltip="מחק" tooltipPosition="top"></button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="rowexpansion" let-donor>
+            <tr>
+                <td colspan="9" style="background-color: #f8f9fa; padding: 0;">
+                    <div style="padding: 1.5rem; border-right: 4px solid #3b82f6;">
+                        <div style="display: flex; align-items: center; margin-bottom: 1rem; gap: 0.5rem;">
+                            <i class="pi pi-gift" style="color: #3b82f6; font-size: 1.2rem;"></i>
+                            <h5 style="margin: 0; color: #374151; font-weight: 600;">
+                                תרומות של {{donor.firstName}} {{donor.lastName}}
+                            </h5>
+                        </div>
+                        
+                        <div *ngIf ="donor.donations && donor.donations.length > 0; else noDonations">
+                            <div class="donations-grid">
+                                <div *ngFor="let donation of donor.donations" class="donation-card">
+                                    <div class="donation-icon">
+                                        <i class="pi pi-box"></i>
+                                    </div>
+                                    <div class="donation-details">
+                                        <div class="donation-name">{{donation.name}}</div>
+                                        <div class="donation-price">₪{{donation.price}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <ng-template #noDonations>
+                            <div style="text-align: center; padding: 2rem; color: #6b7280;">
+                                <i class="pi pi-inbox" style="font-size: 2rem; opacity: 0.5;"></i>
+                                <p style="margin-top: 0.5rem;">לא נמצאו תרומות לתורם זה</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="9" class="text-center">לא נמצאו תורמים.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog [(visible)]="displayDialog" [style]="{width: '450px'}" [header]="dialogHeader" [modal]="true"
+    styleClass="p-fluid" dir="rtl">
+    <ng-template pTemplate="content">
+        <div class="field mb-3">
+            <label for="firstName">שם פרטי</label>
+            <input type="text" pInputText id="firstName" [(ngModel)]="donor.firstName" required autofocus />
+        </div>
+        <div class="field mb-3">
+            <label for="lastName">שם משפחה</label>
+            <input type="text" pInputText id="lastName" [(ngModel)]="donor.lastName" required />
+        </div>
+        <div class="field mb-3">
+            <label for="identityNumber">תעודת זהות</label>
+            <input type="text" pInputText id="identityNumber" [(ngModel)]="donor.identityNumber" required />
+        </div>
+        <div class="field mb-3">
+            <label for="email">אימייל</label>
+            <input type="email" pInputText id="email" [(ngModel)]="donor.email" required />
+        </div>
+        <div class="field mb-3">
+            <label for="phone">טלפון</label>
+            <input type="text" pInputText id="phone" [(ngModel)]="donor.phone" required />
+        </div>
+        <div class="field mb-3">
+            <label for="address">כתובת</label>
+            <input type="text" pInputText id="address" [(ngModel)]="donor.address" />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton label="ביטול" icon="pi pi-times" class="p-button-text" (click)="displayDialog = false"></button>
+        <button pButton label="שמור" icon="pi pi-check" class="p-button-text" (click)="saveDonor()"></button>
+    </ng-template>
+</p-dialog>
