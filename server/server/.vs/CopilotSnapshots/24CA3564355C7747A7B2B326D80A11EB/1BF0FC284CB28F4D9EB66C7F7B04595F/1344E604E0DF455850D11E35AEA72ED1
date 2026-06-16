@@ -1,0 +1,22 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "JWT": {
+    "Key": "PutHereAVeryLongSecretKeyThatNoOneCanGuess12345",
+    "Issuer": "ChineseSaleServer",
+    "Audience": "ChineseSaleClient"
+  },
+  //email
+  "EmailSettings": {
+    "SenderEmail": "theihim40@gmail.com",
+    "SenderPassword": "yunksfhrginsovrm",
+    "Host": "smtp.gmail.com",
+    "Port": "587"
+  }
+}

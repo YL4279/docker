@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\server",
+    "\\server\\BLL",
+    "\\server\\Controllers",
+    "\\server\\DAL",
+    "\\server\\DAL\\Interface",
+    "\\server\\Models"
+  ],
+  "SelectedNode": "\\server\\DAL\\Interface\\IUserDAL.cs",
+  "PreviewInSolutionExplorer": true
+}

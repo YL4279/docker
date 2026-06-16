@@ -1,0 +1,8 @@
+2026-05-06 01:02:33.826 +03:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-05-06 01:08:53.556 +03:00 [INF] Fetching all donors 
+2026-05-06 01:08:58.771 +03:00 [INF] Manager fetching all purchases - Sort: default
+2026-05-06 01:08:58.783 +03:00 [INF] Retrieved 12 purchases
+2026-05-06 01:09:03.026 +03:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-05-06 01:09:24.390 +03:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-05-06 01:10:30.988 +03:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-05-06 01:10:52.220 +03:00 [WRN] Login failed for email: dvori822@gmail.com

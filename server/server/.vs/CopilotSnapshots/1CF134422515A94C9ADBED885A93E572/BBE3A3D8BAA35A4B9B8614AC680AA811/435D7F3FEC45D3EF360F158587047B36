@@ -1,0 +1,145 @@
+﻿using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+using FluentAssertions;
+using server.Models.DTO;
+using Xunit;
+
+namespace server.IntegrationTests
+{
+    public class EndToEndTests : IClassFixture<CustomWebAppFactory>
+    {
+        private readonly HttpClient _client;
+
+        public EndToEndTests(CustomWebAppFactory factory)
+        {
+            _client = factory.CreateClient();
+        }
+
+        [Fact]
+        public async Task Register_Login_AccessProtectedEndpoint()
+        {
+            var email = $"it.user.{Guid.NewGuid()}@example.com";
+            var reg = new
+            {
+                email = email,
+                firstName = "IT",
+                lastName = "Tester",
+                phone = "0501234567",
+                password = "Password123"
+            };
+
+            var regResp = await _client.PostAsJsonAsync("/api/user/register", reg);
+            regResp.IsSuccessStatusCode.Should().BeTrue();
+
+            var login = new { email = reg.email, password = reg.password };
+            var loginResp = await _client.PostAsJsonAsync("/api/user/login", login);
+            loginResp.IsSuccessStatusCode.Should().BeTrue();
+
+            var loginJson = JsonDocument.Parse(await loginResp.Content.ReadAsStringAsync());
+            loginJson.RootElement.TryGetProperty("token", out var tokenEl).Should().BeTrue();
+            var token = tokenEl.GetString();
+            token.Should().NotBeNullOrEmpty();
+
+            _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var cartResp = await _client.GetAsync("/api/ticket/cart");
+            cartResp.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
+        }
+
+        [Fact]
+        public async Task RaffleFlow_AdminCreatesGift_UserBuysTicket_AdminDrawsWinner()
+        {
+            // 1. Login admin
+            var adminLogin = new { email = "admin@admin.com", password = "12345678" };
+            var adminLoginResp = await _client.PostAsJsonAsync("/api/user/login", adminLogin);
+            adminLoginResp.IsSuccessStatusCode.Should().BeTrue();
+            var adminLoginJson = JsonDocument.Parse(await adminLoginResp.Content.ReadAsStringAsync());
+            var adminToken = adminLoginJson.RootElement.GetProperty("token").GetString();
+            adminToken.Should().NotBeNullOrEmpty();
+
+            // 2. Create a donor to attach to gift
+            _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", adminToken);
+            var donor = new { firstName = "Donor", lastName = "One", email = $"donor.{Guid.NewGuid()}@example.com", phone = "0500000001" };
+            var donorResp = await _client.PostAsJsonAsync("/api/donor", donor);
+            donorResp.IsSuccessStatusCode.Should().BeTrue();
+            var donorJson = JsonDocument.Parse(await donorResp.Content.ReadAsStringAsync());
+            // CreatedAtAction returns the created donor DTO as body
+            // Try parse id if present in body otherwise fetch donors
+            int donorId = 0;
+            try
+            {
+                donorId = donorJson.RootElement.GetProperty("id").GetInt32();
+            }
+            catch
+            {
+                // fallback - fetch donors list and pick first
+                var donorsListResp = await _client.GetAsync("/api/donor");
+                donorsListResp.IsSuccessStatusCode.Should().BeTrue();
+                var donorsListBody = JsonDocument.Parse(await donorsListResp.Content.ReadAsStringAsync());
+                donorId = donorsListBody.RootElement[0].GetProperty("id").GetInt32();
+            }
+
+            // 3. Admin creates a gift
+            var gift = new
+            {
+                name = "Integration Test Gift",
+                description = "Gift for integration test",
+                image = "http://example.com/image.png",
+                donorId = donorId,
+                price = 100,
+                ticketPrice = 10,
+                categoryId = 1
+            };
+
+            var giftResp = await _client.PostAsJsonAsync("/api/gift", gift);
+            giftResp.IsSuccessStatusCode.Should().BeTrue();
+            var giftJson = JsonDocument.Parse(await giftResp.Content.ReadAsStringAsync());
+
+            int giftId = 0;
+            try
+            {
+                giftId = giftJson.RootElement.GetProperty("id").GetInt32();
+            }
+            catch
+            {
+                // fallback: fetch admin list
+                var giftsResp = await _client.GetAsync("/api/gift/Manager");
+                giftsResp.IsSuccessStatusCode.Should().BeTrue();
+                var giftsBody = JsonDocument.Parse(await giftsResp.Content.ReadAsStringAsync());
+                giftId = giftsBody.RootElement[0].GetProperty("id").GetInt32();
+            }
+
+            // 4. Register normal user and buy a ticket
+            var userEmail = $"buyer.{Guid.NewGuid()}@example.com";
+            var userReg = new { email = userEmail, firstName = "Buyer", lastName = "One", phone = "0501234568", password = "Password123" };
+            var userRegResp = await _client.PostAsJsonAsync("/api/user/register", userReg);
+            userRegResp.IsSuccessStatusCode.Should().BeTrue();
+
+            var userLogin = new { email = userEmail, password = "Password123" };
+            var userLoginResp = await _client.PostAsJsonAsync("/api/user/login", userLogin);
+            userLoginResp.IsSuccessStatusCode.Should().BeTrue();
+            var userLoginJson = JsonDocument.Parse(await userLoginResp.Content.ReadAsStringAsync());
+            var userToken = userLoginJson.RootElement.GetProperty("token").GetString();
+            userToken.Should().NotBeNullOrEmpty();
+
+            _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", userToken);
+            var addToCart = new { giftId = giftId, quantity = 1 };
+            var addResp = await _client.PostAsJsonAsync("/api/ticket/add", addToCart);
+            addResp.IsSuccessStatusCode.Should().BeTrue();
+
+            // Checkout to mark ticket as purchased
+            var checkoutResp = await _client.PostAsync("/api/ticket/checkout/", null);
+            checkoutResp.IsSuccessStatusCode.Should().BeTrue();
+
+            // 5. Admin triggers raffle
+            _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", adminToken);
+            var raffleResp = await _client.PostAsync($"/api/gift/draw/{giftId}", null);
+            raffleResp.IsSuccessStatusCode.Should().BeTrue();
+
+            var raffleJson = JsonDocument.Parse(await raffleResp.Content.ReadAsStringAsync());
+            raffleJson.RootElement.TryGetProperty("winnerName", out var winnerNameEl).Should().BeTrue();
+            var winnerName = winnerNameEl.GetString();
+            winnerName.Should().NotBeNullOrEmpty();
+        }
+    }
+}

@@ -1,0 +1,602 @@
+2026-02-22 00:00:01.241 +02:00 [INF] Manager updating gift 1002
+2026-02-22 00:00:01.332 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:00:55.758 +02:00 [INF] Manager updating gift 1002
+2026-02-22 00:00:55.803 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:01:01.505 +02:00 [INF] Manager fetching purchasers for gift: 1
+2026-02-22 00:01:01.563 +02:00 [INF] Found 2 purchasers for gift 1
+2026-02-22 00:01:07.799 +02:00 [INF] Manager fetching purchasers for gift: 1002
+2026-02-22 00:01:07.813 +02:00 [INF] Found 2 purchasers for gift 1002
+2026-02-22 00:01:34.792 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:01:36.863 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:01:53.747 +02:00 [INF] Manager fetching purchasers for gift: 2
+2026-02-22 00:01:53.807 +02:00 [INF] Found 2 purchasers for gift 2
+2026-02-22 00:01:55.973 +02:00 [INF] Manager fetching purchasers for gift: 2003
+2026-02-22 00:01:55.986 +02:00 [INF] Found 1 purchasers for gift 2003
+2026-02-22 00:01:59.487 +02:00 [INF] Manager fetching purchasers for gift: 3002
+2026-02-22 00:01:59.498 +02:00 [INF] Found 0 purchasers for gift 3002
+2026-02-22 00:02:07.837 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:02:07.837 +02:00 [INF] Fetching all donors 
+2026-02-22 00:02:07.837 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:02:11.205 +02:00 [INF] Manager fetching purchasers for gift: 3002
+2026-02-22 00:02:11.217 +02:00 [INF] Found 0 purchasers for gift 3002
+2026-02-22 00:02:13.339 +02:00 [INF] Manager fetching purchasers for gift: 2003
+2026-02-22 00:02:13.347 +02:00 [INF] Found 1 purchasers for gift 2003
+2026-02-22 00:02:31.547 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:02:35.412 +02:00 [INF] User 2002 fetching their purchases
+2026-02-22 00:02:35.450 +02:00 [INF] User 2002 has 7 purchases
+2026-02-22 00:02:36.825 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:02:40.297 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:07:23.275 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:07:38.065 +02:00 [INF] User 2002 fetching their purchases
+2026-02-22 00:07:38.090 +02:00 [INF] User 2002 has 7 purchases
+2026-02-22 00:07:41.257 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:07:43.044 +02:00 [INF] Fetching gift with ID: 2
+2026-02-22 00:08:44.324 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:08:46.633 +02:00 [INF] Fetching gift with ID: 2003
+2026-02-22 00:09:57.732 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:10:26.695 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:10:30.653 +02:00 [INF] User 2002 fetching their purchases
+2026-02-22 00:10:30.683 +02:00 [INF] User 2002 has 7 purchases
+2026-02-22 00:10:32.369 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:10:41.231 +02:00 [INF] User 2002 fetching their purchases
+2026-02-22 00:10:41.241 +02:00 [INF] User 2002 has 7 purchases
+2026-02-22 00:10:50.429 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:12:29.264 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:12:30.816 +02:00 [INF] Fetching gift with ID: 1002
+2026-02-22 00:12:33.991 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:12:36.959 +02:00 [INF] Adding item to cart for User: 2002, Gift: 1002
+2026-02-22 00:12:37.062 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:12:44.562 +02:00 [INF] Adding item to cart for User: 2002, Gift: 3002
+2026-02-22 00:12:44.617 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:12:46.466 +02:00 [INF] Adding item to cart for User: 2002, Gift: 1002
+2026-02-22 00:12:46.537 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:15:13.318 +02:00 [WRN] Login failed for email: dvori822@gmail.com
+2026-02-22 00:15:20.018 +02:00 [WRN] Login failed for email: dvori822@gmail.com
+2026-02-22 00:17:23.471 +02:00 [WRN] Login failed for email: dvori822@gmail.com
+2026-02-22 00:17:28.586 +02:00 [WRN] Login failed for email: dvori822@gmail.com
+2026-02-22 00:18:02.973 +02:00 [WRN] Login failed for email: dvori822@gmail.com
+2026-02-22 00:18:12.676 +02:00 [WRN] Login failed for email: dvor@gmail.com
+2026-02-22 00:18:20.321 +02:00 [WRN] Login failed for email: dvor@gmail.com
+2026-02-22 00:19:55.940 +02:00 [WRN] Login failed for email: dvor@gmail.com
+2026-02-22 00:20:58.876 +02:00 [WRN] Login failed for email: dvori@gmail.com
+2026-02-22 00:21:16.445 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:21:23.706 +02:00 [INF] User 2002 fetching their purchases
+2026-02-22 00:21:23.717 +02:00 [INF] User 2002 has 7 purchases
+2026-02-22 00:21:25.278 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 00:21:26.322 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:21:43.620 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:22:07.817 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:22:23.292 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:22:32.153 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 00:22:32.185 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 00:22:52.043 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 00:22:52.061 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 00:22:59.388 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:23:03.728 +02:00 [INF] Manager initiating draw for Gift ID: 1002
+2026-02-22 00:23:06.104 +02:00 [INF] Email sent successfully to admin@admin.com
+2026-02-22 00:23:06.107 +02:00 [INF] Draw completed successfully. Winner: Admin
+2026-02-22 00:29:34.398 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:29:50.039 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:31:11.559 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:31:31.305 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:31:48.000 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:32:24.114 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:32:51.346 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:33:05.048 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:33:24.036 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:33:35.292 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:33:47.372 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:33:57.395 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:34:08.382 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:34:19.325 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:35:28.051 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:35:28.051 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:35:28.056 +02:00 [INF] Fetching all donors 
+2026-02-22 00:35:32.423 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:35:42.016 +02:00 [INF] Manager is attempting to add a new category: מטבח
+2026-02-22 00:35:42.078 +02:00 [INF] Category מטבח added successfully.
+2026-02-22 00:35:42.091 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:35:47.740 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:35:47.740 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:35:47.740 +02:00 [INF] Fetching all donors 
+2026-02-22 00:36:06.663 +02:00 [INF] Manager updating gift 1002
+2026-02-22 00:36:06.748 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:38:44.132 +02:00 [INF] Manager adding new gift: ש"ס שוטנשטיין 
+2026-02-22 00:38:44.216 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:38:57.133 +02:00 [INF] Fetching all donors 
+2026-02-22 00:38:58.034 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:39:06.123 +02:00 [INF] Manager is attempting to add a new category: אחר
+2026-02-22 00:39:06.149 +02:00 [INF] Category אחר added successfully.
+2026-02-22 00:39:06.163 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:39:10.943 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:39:10.955 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:39:10.960 +02:00 [INF] Fetching all donors 
+2026-02-22 00:39:26.681 +02:00 [INF] Manager updating gift 3003
+2026-02-22 00:39:26.771 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:40:02.605 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:40:02.610 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:40:02.615 +02:00 [INF] Fetching all donors 
+2026-02-22 00:40:04.827 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:40:33.452 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:40:47.046 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:40:54.905 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:40:57.462 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:41:00.195 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:41:03.839 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:41:06.324 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:41:47.624 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:43:55.032 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:44:00.578 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:44:03.473 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:44:38.440 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:44:59.700 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:44:59.710 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 00:44:59.716 +02:00 [INF] Fetching all donors 
+2026-02-22 00:45:57.635 +02:00 [INF] Manager adding new gift: אמבטיה
+2026-02-22 00:45:57.713 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:46:47.748 +02:00 [INF] Manager updating gift 3004
+2026-02-22 00:46:47.823 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:46:52.606 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:49:09.345 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 00:49:09.380 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 00:49:19.110 +02:00 [INF] Fetching all donors 
+2026-02-22 00:49:21.262 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 00:49:21.282 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 00:49:22.620 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:51:26.084 +02:00 [WRN] Login failed for email: dvo822@gmail.com
+2026-02-22 00:51:35.987 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:51:40.994 +02:00 [INF] User 2002 fetching their purchases
+2026-02-22 00:51:41.031 +02:00 [INF] User 2002 has 7 purchases
+2026-02-22 00:52:33.408 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:55:51.547 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:56:08.086 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:56:09.076 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:57:04.606 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 00:58:26.229 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 00:58:26.247 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 00:58:32.380 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:58:41.801 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:58:56.180 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 00:58:56.181 +02:00 [INF] Fetching all donors 
+2026-02-22 00:58:56.181 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 01:01:30.649 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:04:04.025 +02:00 [INF] Fetching gift with ID: 1002
+2026-02-22 01:05:37.450 +02:00 [INF] Fetching gift with ID: 1002
+2026-02-22 01:05:49.831 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:06:57.114 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:06:57.277 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:13:01.484 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:16:47.330 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:16:47.481 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:10.137 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:18.249 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:19.592 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:25.168 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:32.912 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:34.610 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:40.320 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:45.285 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:47.614 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:51.584 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:55.085 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:19:57.777 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:20:02.122 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:20:03.297 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:20:04.694 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:21:02.743 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:23:36.603 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:23:42.970 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:23:58.314 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:24:11.227 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:25:26.728 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:29:13.832 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:29:51.261 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:29:54.960 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:31:26.813 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:31:28.346 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:31:31.504 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:31:38.442 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:31:42.828 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:32:28.287 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:34:09.295 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:34:10.523 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:35:58.065 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:36:09.067 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:36:39.944 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:37:52.605 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:40:12.330 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:41:23.280 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:41:31.614 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:43:28.373 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:43:58.245 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:46:18.053 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:46:58.756 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:47:23.416 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:49:05.544 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:50:44.266 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:51:37.639 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:52:09.406 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:52:17.086 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:52:28.418 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:52:28.549 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:55:44.446 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:57:24.925 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:57:30.401 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:57:55.795 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 01:58:56.280 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:00:06.395 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:00:37.601 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:01:34.602 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:03:15.134 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:04:40.402 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:07:29.163 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:07:35.570 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:07:40.501 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:07:40.512 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:09:51.731 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 02:09:51.738 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 02:09:51.741 +02:00 [INF] Fetching all donors 
+2026-02-22 02:11:06.584 +02:00 [INF] Manager adding new gift: מקפיא 
+2026-02-22 02:11:06.618 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 02:11:14.708 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:11:25.776 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:11:25.799 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:13:40.648 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:14:02.051 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:14:02.064 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:18:51.835 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:19:08.584 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:20:52.657 +02:00 [INF] User 2002 fetching their purchases
+2026-02-22 02:20:52.667 +02:00 [INF] User 2002 has 7 purchases
+2026-02-22 02:21:07.902 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:21:11.893 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:21:11.921 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:22:10.229 +02:00 [INF] Fetching all donors 
+2026-02-22 02:23:17.647 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:23:17.662 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:23:22.257 +02:00 [INF] Fetching all donors 
+2026-02-22 02:23:27.568 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:23:47.874 +02:00 [INF] Fetching all donors 
+2026-02-22 02:23:50.815 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 02:23:56.237 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 02:24:19.118 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:24:19.130 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:24:38.367 +02:00 [INF] Fetching all donors 
+2026-02-22 02:24:56.484 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:25:12.039 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 02:25:12.040 +02:00 [INF] Fetching all donors 
+2026-02-22 02:25:12.047 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 02:25:13.853 +02:00 [INF] Manager fetching purchasers for gift: 1
+2026-02-22 02:25:13.887 +02:00 [INF] Found 2 purchasers for gift 1
+2026-02-22 02:25:15.912 +02:00 [INF] Manager fetching purchasers for gift: 1002
+2026-02-22 02:25:15.931 +02:00 [INF] Found 2 purchasers for gift 1002
+2026-02-22 02:25:17.667 +02:00 [INF] Manager fetching purchasers for gift: 2
+2026-02-22 02:25:17.672 +02:00 [INF] Found 2 purchasers for gift 2
+2026-02-22 02:25:19.379 +02:00 [INF] Manager fetching purchasers for gift: 2003
+2026-02-22 02:25:19.388 +02:00 [INF] Found 1 purchasers for gift 2003
+2026-02-22 02:26:01.923 +02:00 [INF] Manager fetching purchasers for gift: 3003
+2026-02-22 02:26:01.938 +02:00 [INF] Found 0 purchasers for gift 3003
+2026-02-22 02:27:09.388 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:27:09.399 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:27:32.497 +02:00 [INF] Fetching all donors 
+2026-02-22 02:27:32.498 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 02:27:32.498 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 02:27:34.864 +02:00 [INF] Manager fetching purchasers for gift: 1
+2026-02-22 02:27:34.886 +02:00 [INF] Found 2 purchasers for gift 1
+2026-02-22 02:27:53.425 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:29:01.477 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:29:01.491 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:29:15.174 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 02:29:19.175 +02:00 [INF] Fetching all donors 
+2026-02-22 02:30:28.364 +02:00 [INF] Fetching all donors 
+2026-02-22 02:43:37.245 +02:00 [INF] Fetching all donors 
+2026-02-22 02:48:18.260 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 02:48:18.287 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 02:54:18.283 +02:00 [INF] Manager generating Excel report
+2026-02-22 03:00:37.802 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:00:37.915 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:04:19.425 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:04:19.447 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:05:10.881 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:05:10.898 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:05:54.353 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:05:57.512 +02:00 [INF] Fetching gift with ID: 2003
+2026-02-22 03:07:37.528 +02:00 [INF] Fetching all donors 
+2026-02-22 03:07:41.957 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:07:41.977 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:08:33.362 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:08:33.385 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:08:40.863 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:10:29.175 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:11:11.744 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:13:04.461 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:13:14.794 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 03:13:14.794 +02:00 [INF] Fetching all donors 
+2026-02-22 03:13:14.800 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 03:13:28.339 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 03:13:35.496 +02:00 [INF] Manager is attempting to delete category with ID: 1
+2026-02-22 03:13:35.903 +02:00 [WRN] Handled exception: לא ניתן למחוק קטגוריה שיש לה מתנות משוייכות
+server.Exceptions.ConflictException: לא ניתן למחוק קטגוריה שיש לה מתנות משוייכות
+   at server.BLL.CategoryService.Delete(Int32 id) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CategoryService.cs:line 48
+   at server.Controllers.CategoryController.Delete(Int32 id) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CategoryController.cs:line 50
+   at lambda_method634(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-22 03:13:48.087 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 03:13:56.487 +02:00 [INF] Manager initiating draw for Gift ID: 1002
+2026-02-22 03:13:59.012 +02:00 [INF] Email sent successfully to dvor@gmail.com
+2026-02-22 03:13:59.023 +02:00 [INF] Draw completed successfully. Winner: דבורי
+2026-02-22 03:14:12.423 +02:00 [INF] Manager initiating draw for Gift ID: 3004
+2026-02-22 03:14:12.692 +02:00 [WRN] Handled exception: לא נרכשו כרטיסים למתנה זו, לא ניתן לבצע הגרלה.
+server.Exceptions.BusinessException: לא נרכשו כרטיסים למתנה זו, לא ניתן לבצע הגרלה.
+   at server.BLL.GiftService.PerformRaffle(Int32 giftId) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\GiftService.cs:line 112
+   at server.Controllers.GiftController.PerformRaffle(Int32 id) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\GiftController.cs:line 104
+   at lambda_method562(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-22 03:14:22.847 +02:00 [INF] Manager initiating draw for Gift ID: 3004
+2026-02-22 03:14:23.138 +02:00 [WRN] Handled exception: לא נרכשו כרטיסים למתנה זו, לא ניתן לבצע הגרלה.
+server.Exceptions.BusinessException: לא נרכשו כרטיסים למתנה זו, לא ניתן לבצע הגרלה.
+   at server.BLL.GiftService.PerformRaffle(Int32 giftId) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\GiftService.cs:line 112
+   at server.Controllers.GiftController.PerformRaffle(Int32 id) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\GiftController.cs:line 104
+   at lambda_method562(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-22 03:14:32.371 +02:00 [INF] Fetching all donors 
+2026-02-22 03:14:59.392 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:15:11.208 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:15:16.965 +02:00 [INF] Fetching gift with ID: 2003
+2026-02-22 03:15:24.222 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 03:15:24.222 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 03:15:24.223 +02:00 [INF] Fetching all donors 
+2026-02-22 03:15:31.414 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 03:15:37.783 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:15:54.100 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:16:37.110 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:16:52.286 +02:00 [INF] Adding item to cart for User: 1002, Gift: 3004
+2026-02-22 03:16:52.396 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-22 03:17:14.643 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:17:14.660 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:17:31.825 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 03:17:31.837 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 03:17:31.838 +02:00 [INF] Fetching all donors 
+2026-02-22 03:17:34.095 +02:00 [INF] Manager fetching purchasers for gift: 1
+2026-02-22 03:17:34.128 +02:00 [INF] Found 2 purchasers for gift 1
+2026-02-22 03:17:44.269 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:17:50.892 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:17:50.914 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:17:57.233 +02:00 [INF] Fetching all donors 
+2026-02-22 03:18:08.039 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 03:20:35.838 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 03:20:41.717 +02:00 [INF] Fetching gift with ID: 2003
+2026-02-22 03:20:45.429 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 03:20:45.461 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 03:20:46.955 +02:00 [INF] Fetching all donors 
+2026-02-22 04:05:07.616 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:05:07.675 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:05:08.634 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:06:58.344 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 04:07:03.347 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 04:07:03.347 +02:00 [INF] Fetching all donors 
+2026-02-22 04:07:03.347 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:07:44.174 +02:00 [INF] Manager updating gift 3002
+2026-02-22 04:07:44.194 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:07:51.590 +02:00 [INF] Manager fetching purchasers for gift: 1002
+2026-02-22 04:07:51.602 +02:00 [INF] Found 2 purchasers for gift 1002
+2026-02-22 04:07:54.993 +02:00 [INF] Fetching all donors 
+2026-02-22 04:07:56.287 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:07:56.299 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:09:01.629 +02:00 [INF] Fetching all donors 
+2026-02-22 04:09:02.825 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:09:02.842 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:09:03.641 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:11:06.328 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:11:10.064 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:11:10.088 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:11:12.448 +02:00 [INF] Fetching all donors 
+2026-02-22 04:13:59.876 +02:00 [INF] Fetching all donors 
+2026-02-22 04:14:04.923 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:14:13.053 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:14:13.074 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:14:18.029 +02:00 [INF] Fetching all donors 
+2026-02-22 04:14:20.420 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:14:20.420 +02:00 [INF] Fetching all donors 
+2026-02-22 04:14:20.424 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 04:15:44.053 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:15:44.090 +02:00 [INF] Fetching all donors 
+2026-02-22 04:15:44.089 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 04:15:59.914 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:15:59.936 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:16:02.886 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:21:34.605 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:22:05.332 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:22:15.690 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:22:20.977 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:22:33.161 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:27:33.849 +02:00 [INF] Fetching all donors 
+2026-02-22 04:27:37.046 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:27:37.062 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:27:38.125 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:29:18.366 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:29:51.176 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:30:01.448 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:30:06.489 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:30:06.522 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:30:10.372 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:30:14.907 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:30:21.962 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:30:28.873 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 04:30:46.195 +02:00 [INF] Manager initiating draw for Gift ID: 3005
+2026-02-22 04:30:46.500 +02:00 [WRN] Handled exception: לא נרכשו כרטיסים למתנה זו, לא ניתן לבצע הגרלה.
+server.Exceptions.BusinessException: לא נרכשו כרטיסים למתנה זו, לא ניתן לבצע הגרלה.
+   at server.BLL.GiftService.PerformRaffle(Int32 giftId) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\GiftService.cs:line 112
+   at server.Controllers.GiftController.PerformRaffle(Int32 id) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\GiftController.cs:line 104
+   at lambda_method562(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-22 04:30:52.359 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:30:52.384 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:30:58.358 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:31:01.642 +02:00 [INF] Fetching all donors 
+2026-02-22 04:31:14.611 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-22 04:31:14.654 +02:00 [INF] Retrieved 12 purchases
+2026-02-22 04:31:15.426 +02:00 [INF] Fetching all donors 
+2026-02-22 04:31:26.322 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-22 04:31:48.956 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 04:31:49.595 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:33:53.353 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:29.545 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:29.660 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:29.984 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:30.006 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:31.625 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:31.664 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:31.990 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:32.024 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:39.961 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:39.984 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:40.373 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:40.427 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:41.307 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:41.344 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:41.715 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:34:41.748 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:45.613 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:34:45.686 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:45.914 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:34:45.988 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:47.517 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:34:47.567 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:34:47.879 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:34:47.925 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:36:30.618 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:36:30.680 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:36:31.987 +02:00 [INF] Updating cart item quantity. ItemId: 5006, User: 2002
+2026-02-22 04:36:32.044 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:39:33.399 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:45:17.639 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:45:17.675 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:45:18.520 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:45:18.533 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:45:20.258 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:45:20.275 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:45:20.663 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:45:20.687 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:45:22.010 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:45:22.033 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:45:22.498 +02:00 [INF] Updating cart item quantity. ItemId: 6006, User: 2002
+2026-02-22 04:45:22.514 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:47:31.530 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 04:54:27.817 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 05:27:56.109 +02:00 [INF] Starting ChineseSale Web API
+2026-02-22 05:38:29.083 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:38:51.375 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 05:39:08.158 +02:00 [INF] Starting checkout process for user: 2002
+2026-02-22 05:39:08.625 +02:00 [WRN] Handled exception: המתנה 'טינקו' כבר הוגרלה. אנא הסר אותה מהסל לפני השלמת הרכישה.
+server.Exceptions.BusinessException: המתנה 'טינקו' כבר הוגרלה. אנא הסר אותה מהסל לפני השלמת הרכישה.
+   at server.BLL.CartService.Checkout(Int32 userId) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 63
+   at server.Controllers.CartController.Checkout() in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 128
+   at lambda_method147(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-22 05:39:09.220 +02:00 [INF] Starting checkout process for user: 2002
+2026-02-22 05:39:09.424 +02:00 [WRN] Handled exception: המתנה 'טינקו' כבר הוגרלה. אנא הסר אותה מהסל לפני השלמת הרכישה.
+server.Exceptions.BusinessException: המתנה 'טינקו' כבר הוגרלה. אנא הסר אותה מהסל לפני השלמת הרכישה.
+   at server.BLL.CartService.Checkout(Int32 userId) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 63
+   at server.Controllers.CartController.Checkout() in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 128
+   at lambda_method147(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-22 05:39:14.805 +02:00 [INF] Removing item 5006 from cart for user: 2002
+2026-02-22 05:39:15.027 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-22 05:39:18.085 +02:00 [INF] Starting checkout process for user: 2002
+2026-02-22 05:39:18.315 +02:00 [WRN] Handled exception: המתנה 'מערכת למטבח' כבר הוגרלה. אנא הסר אותה מהסל לפני השלמת הרכישה.
+server.Exceptions.BusinessException: המתנה 'מערכת למטבח' כבר הוגרלה. אנא הסר אותה מהסל לפני השלמת הרכישה.
+   at server.BLL.CartService.Checkout(Int32 userId) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 63
+   at server.Controllers.CartController.Checkout() in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 128
+   at lambda_method147(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-22 05:39:34.758 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:39:42.549 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-22 05:40:16.574 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:40:43.299 +02:00 [WRN] Login failed for email: dvori822@gmail.com
+2026-02-22 05:40:51.112 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:42:16.588 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:49:07.877 +02:00 [INF] Starting ChineseSale Web API
+2026-02-22 05:51:22.572 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:53:41.650 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:54:17.739 +02:00 [INF] Starting ChineseSale Web API
+2026-02-22 05:54:55.091 +02:00 [INF] Starting ChineseSale Web API
+2026-02-22 05:55:06.160 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-22 05:56:36.660 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null

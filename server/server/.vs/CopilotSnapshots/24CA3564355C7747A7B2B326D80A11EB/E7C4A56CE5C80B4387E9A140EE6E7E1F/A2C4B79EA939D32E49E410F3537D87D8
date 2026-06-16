@@ -1,0 +1,65 @@
+﻿namespace server.Models.DTO
+{
+    // DTO להצגת רכישה בודדת (לניהול רכישות)
+    public class PurchaseDTO
+    {
+        public int Id { get; set; }
+        public int GiftId { get; set; }
+        public string? GiftName { get; set; }
+        public string? GiftImage { get; set; }
+        public int BuyerId { get; set; }
+        public string? BuyerName { get; set; }
+        public string? BuyerEmail { get; set; }
+        public string? BuyerPhone { get; set; }
+        public int Quantity { get; set; }
+        public int PricePerTicket { get; set; }
+        public decimal TotalPrice { get; set; }
+        public DateTime? PurchaseDate { get; set; }
+    }
+
+    // DTO לסטטיסטיקות מתנה
+    public class GiftStatisticsDTO
+    {
+        public int GiftId { get; set; }
+        public string? GiftName { get; set; }
+        public string? GiftImage { get; set; }
+        public string? CategoryName { get; set; }
+        public string? DonorName { get; set; }
+        public int GiftPrice { get; set; }
+        public int TicketPrice { get; set; }
+        public int TotalTicketsSold { get; set; }
+        public int TotalPurchasers { get; set; } // מספר קונים ייחודיים
+        public decimal TotalRevenue { get; set; }
+        public bool IsRaffled { get; set; }
+        public string? WinnerName { get; set; }
+    }
+
+    // DTO להצגת רוכשים של מתנה מסוימת
+    public class GiftPurchasersDTO
+    {
+        public int GiftId { get; set; }
+        public string? GiftName { get; set; }
+        public List<PurchaserDetailDTO> Purchasers { get; set; } = new List<PurchaserDetailDTO>();
+    }
+
+    public class PurchaserDetailDTO
+    {
+        public int UserId { get; set; }
+        public string? Name { get; set; }
+        public string? Email { get; set; }
+        public string? Phone { get; set; }
+        public int TotalTickets { get; set; }
+        public decimal TotalSpent { get; set; }
+        public DateTime? FirstPurchaseDate { get; set; }
+    }
+
+    // DTO לסיכום כללי של הרכישות
+    public class PurchaseSummaryDTO
+    {
+        public int TotalPurchases { get; set; }
+        public int TotalTicketsSold { get; set; }
+        public decimal TotalRevenue { get; set; }
+        public int TotalGiftsWithPurchases { get; set; }
+        public int TotalUniqueBuyers { get; set; }
+    }
+}

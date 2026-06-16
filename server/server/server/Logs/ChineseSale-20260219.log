@@ -1,0 +1,26 @@
+2026-02-19 01:37:53.220 +02:00 [INF] Starting ChineseSale Web API
+2026-02-19 01:39:17.435 +02:00 [INF] User 2002 fetching their purchases
+2026-02-19 01:39:18.213 +02:00 [INF] User 2002 has 7 purchases
+2026-02-19 01:39:31.366 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-19 01:39:31.529 +02:00 [INF] Cart is empty for user 2002
+2026-02-19 01:39:33.155 +02:00 [INF] User 2002 fetching their purchases
+2026-02-19 01:39:33.169 +02:00 [INF] User 2002 has 7 purchases
+2026-02-19 01:48:50.723 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 01:49:24.592 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:08:46.847 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:11:47.297 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:16:46.922 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:23:02.071 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:25:48.380 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:27:23.291 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:28:06.812 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:28:13.127 +02:00 [INF] User 2002 fetching their purchases
+2026-02-19 02:28:13.137 +02:00 [INF] User 2002 has 7 purchases
+2026-02-19 02:28:20.602 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-19 02:28:21.402 +02:00 [INF] User 2002 fetching their purchases
+2026-02-19 02:28:21.428 +02:00 [INF] User 2002 has 7 purchases
+2026-02-19 02:28:22.164 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-19 02:28:22.178 +02:00 [INF] Cart is empty for user 2002
+2026-02-19 02:28:23.035 +02:00 [INF] User 2002 fetching their purchases
+2026-02-19 02:28:23.045 +02:00 [INF] User 2002 has 7 purchases
+2026-02-19 02:28:24.667 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null

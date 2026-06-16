@@ -1,0 +1,4 @@
+2026-02-17 23:14:30.731 +02:00 [INF] Starting ChineseSale Web API
+2026-02-17 23:20:53.201 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-17 23:22:45.001 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-17 23:22:45.179 +02:00 [INF] Retrieved 11 purchases

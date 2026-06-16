@@ -1,0 +1,215 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using server.BLL.Interface;
+using server.Models;
+using server.Models.DTO;
+using System.Security.Claims;
+
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace server.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize] // דרישת אבטחה: גישה למשתמשים רשומים בלבד
+    public class TicketController : ControllerBase
+    {
+
+        private readonly ITicketService _ticketService;
+        private readonly ILogger<TicketController> _logger;
+
+        public TicketController(ITicketService ticketService, ILogger<TicketController> logger)
+        {
+            _ticketService = ticketService;
+            _logger = logger;
+        }
+
+
+        // --- פונקציית עזר פרטית לחילוץ ה-ID מהטוקן ---
+        // זו הדרך המקצועית: כל פונקציה תקרא לזה במקום לשכפל קוד
+        private int GetUserIdFromToken()
+        {
+            var userClaim = User.Claims.FirstOrDefault(c => c.Type == "id") ??
+                            User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier);
+
+            if (userClaim != null && int.TryParse(userClaim.Value, out int userId))
+            {
+                return userId;
+            }
+            throw new UnauthorizedAccessException("User ID not found in token");
+        }
+
+
+        // POST api/<TicketController>/add
+        [HttpPost("add")]
+        public async Task<ActionResult> AddToCart([FromBody] AddToCartDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+            // 1. חילוץ ה-ID מהטוקן (הקוד שהשלמתי לך למעלה)
+           
+   
+            try
+            {
+                // 1. שולפים את המזהה מהטוקן
+                int userId = GetUserIdFromToken();
+               _logger.LogInformation($"Adding ticket to cart for User: {userId}, Gift: {dto.GiftId}");
+
+                // 2. שולחים לסרביס את ה-DTO (מה לקנות) ואת ה-ID (מי הקונה) בנפרד
+                await _ticketService.AddToCart(dto, userId);
+                return Ok(new { message = "הפריט התווסף לסל בהצלחה" });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning($"{ex.Message} - Gift {dto.GiftId} not found");
+                return NotFound(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                _logger.LogWarning($"Operation failed: {ex.Message}");
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                var errorMsg = ex.Message;
+                if (ex.InnerException != null)
+                    errorMsg += " | Inner: " + ex.InnerException.Message;
+
+                _logger.LogError(ex, "Error adding ticket");
+                return BadRequest(errorMsg);
+                
+            }
+        }
+
+        // GET api/<TicketController>/cart/5
+        [HttpGet("cart")]
+        public async Task<ActionResult<List<TicketDTO>>> GetCart()
+        {
+            try
+            {
+                int userId = GetUserIdFromToken();
+
+                _logger.LogInformation($"Fetching cart for user id: {userId}");
+
+                // שלב 2: שימוש ב-ID האמיתי לשליפת הנתונים
+                var cart = await _ticketService.GetCart(userId);
+
+                if (cart == null || !cart.Any())
+                {
+                    _logger.LogInformation($"Cart is empty for user {userId}");
+                }
+                else
+                {
+                    _logger.LogDebug($"Retrieved {cart.Count} items for user {userId}");
+                }
+
+                return Ok(cart);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching cart");
+                return BadRequest("שגיאה בטעינת סל הקניות");
+            }
+        }
+
+        // PUT api/<TicketController>/update
+        [HttpPut("update")]
+        public async Task<ActionResult> UpdateQuantity([FromBody] UpdateTicketQtyDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                int userId = GetUserIdFromToken();
+                _logger.LogInformation($"Updating ticket quantity. TicQuantityquantityketId: {dto.TicketId}, User: {userId}");
+                _logger.LogDebug($"New Quantity: {dto.Quantity}");
+              
+
+                await _ticketService.UpdateQuantity(dto.TicketId,userId, dto.Quantity);
+                return Ok(new { message = "הכמות עודכנה בהצלחה" });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning($"Update failed: {ex.Message}");
+                return NotFound(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                // הגנה מפני ניסיון לערוך סל של מישהו אחר
+                _logger.LogWarning($"Security alert:user tried to access unauthorized ticket {dto.TicketId}. {ex.Message}");
+                return Forbid();
+            }
+            catch (InvalidOperationException ex)
+            {
+                // למשל: ניסיון לעדכן כרטיס שכבר נרכש
+                _logger.LogWarning($"Business rule violation: {ex.Message}");
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Critical error updating ticket {dto.TicketId}");
+                return BadRequest("שגיאה בעדכון הכמות");
+            }
+        }
+
+        // DELETE api/<TicketController>/5/10
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> RemoveFromCart(int id)
+        {
+            try
+            {
+                int userId = GetUserIdFromToken();
+                _logger.LogInformation($"Deleting ticket id: {id} for user: {userId}");
+                await _ticketService.RemoveFromCart(id, userId);
+                return Ok(new { message = "הפריט הוסר מהסל" });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                _logger.LogWarning($"Security alert: Delete failed. {ex.Message}");
+                return Forbid();
+            }
+            catch (InvalidOperationException ex)
+            { 
+                _logger.LogWarning($"Delete failed: {ex.Message}");
+                return BadRequest(ex.Message);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning($"Delete failed: {ex.Message}");
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Failed to delete ticket {id}");
+                return BadRequest("שגיאה במחיקת הפריט");
+            }
+        }
+
+        // POST api/<TicketController>/checkout/5
+        [HttpPost("checkout/")]
+        public async Task<ActionResult> Checkout()
+        {
+            try
+            {
+                int userId = GetUserIdFromToken();
+                _logger.LogInformation($"Starting checkout process for user: {userId}");
+
+                await _ticketService.Checkout(userId);
+
+                _logger.LogInformation($"Checkout completed successfully for user: {userId}");
+                return Ok(new { message = "הרכישה בוצעה בהצלחה!" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                _logger.LogWarning($"Checkout failed: {ex.Message}");
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Critical error during checkout");
+                return BadRequest("שגיאה בביצוע הרכישה");
+            }
+        }       
+    }
+}

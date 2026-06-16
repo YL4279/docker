@@ -1,0 +1,163 @@
+2026-02-21 20:56:39.359 +02:00 [INF] Starting ChineseSale Web API
+2026-02-21 20:59:13.662 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:17:03.299 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:17:05.572 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:41:02.759 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:41:19.321 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:42:05.048 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:48:54.614 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:50:22.193 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:50:34.695 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:50:35.244 +02:00 [INF] User 2002 fetching their purchases
+2026-02-21 21:50:35.363 +02:00 [INF] User 2002 has 7 purchases
+2026-02-21 21:50:38.561 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:50:41.030 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 21:50:41.055 +02:00 [INF] Cart is empty for user 2002
+2026-02-21 21:50:43.297 +02:00 [INF] User 2002 fetching their purchases
+2026-02-21 21:50:43.306 +02:00 [INF] User 2002 has 7 purchases
+2026-02-21 21:50:53.621 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 21:50:53.625 +02:00 [INF] Cart is empty for user 2002
+2026-02-21 21:50:56.895 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 21:50:58.759 +02:00 [INF] Adding item to cart for User: 2002, Gift: 2003
+2026-02-21 21:50:59.082 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 21:51:01.036 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 21:51:06.120 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 21:52:56.355 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 21:52:58.340 +02:00 [INF] User 2002 fetching their purchases
+2026-02-21 21:52:58.348 +02:00 [INF] User 2002 has 7 purchases
+2026-02-21 21:52:59.499 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 22:00:14.893 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 22:08:37.619 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 22:08:51.187 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:08:59.052 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:10:04.280 +02:00 [INF] Manager fetching purchasers for gift: 1
+2026-02-21 22:10:04.379 +02:00 [INF] Found 2 purchasers for gift 1
+2026-02-21 22:10:11.331 +02:00 [INF] Manager fetching purchasers for gift: 2
+2026-02-21 22:10:11.341 +02:00 [INF] Found 2 purchasers for gift 2
+2026-02-21 22:10:14.133 +02:00 [INF] Manager fetching purchasers for gift: 1002
+2026-02-21 22:10:14.147 +02:00 [INF] Found 2 purchasers for gift 1002
+2026-02-21 22:10:16.779 +02:00 [INF] Manager fetching purchasers for gift: 2003
+2026-02-21 22:10:16.790 +02:00 [INF] Found 1 purchasers for gift 2003
+2026-02-21 22:11:15.398 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:13:44.517 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:14:07.078 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:31:05.301 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:38:13.788 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:38:24.670 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:38:25.996 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:40:20.561 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:40:35.426 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:40:42.073 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:40:52.256 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:40:56.242 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:49:54.281 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:51:03.105 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:51:03.105 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:56:26.669 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:56:26.672 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:59:41.265 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 22:59:41.267 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 22:59:41.300 +02:00 [INF] Fetching all donors 
+2026-02-21 23:03:52.104 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:03:52.104 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:03:52.105 +02:00 [INF] Fetching all donors 
+2026-02-21 23:07:36.491 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:07:43.828 +02:00 [INF] Fetching all donors 
+2026-02-21 23:08:18.891 +02:00 [INF] Adding new donor: יואב כהן
+2026-02-21 23:08:19.221 +02:00 [WRN] Handled exception: תורם עם כתובת ת.ז זו כבר קיים במערכת.
+server.Exceptions.ConflictException: תורם עם כתובת ת.ז זו כבר קיים במערכת.
+   at server.BLL.DonorService.Post(DonorDTO donorDto) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\DonorService.cs:line 58
+   at server.Controllers.DonorController.Post(DonorDTO donorDTO) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\DonorController.cs:line 54
+   at lambda_method484(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-21 23:09:32.947 +02:00 [INF] Adding new donor: יואב כהן
+2026-02-21 23:09:33.030 +02:00 [INF] Fetching all donors 
+2026-02-21 23:09:53.702 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:09:53.702 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:09:53.720 +02:00 [INF] Fetching all donors 
+2026-02-21 23:12:21.301 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:12:21.301 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:12:21.307 +02:00 [INF] Fetching all donors 
+2026-02-21 23:13:58.590 +02:00 [INF] Manager adding new gift: פינת ישיבה לבית
+2026-02-21 23:13:58.645 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:14:08.643 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:14:16.153 +02:00 [INF] Manager is attempting to add a new category: בית
+2026-02-21 23:14:16.208 +02:00 [INF] Category בית added successfully.
+2026-02-21 23:14:16.214 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:14:24.152 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:14:28.661 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:14:28.666 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:14:28.674 +02:00 [INF] Fetching all donors 
+2026-02-21 23:14:43.821 +02:00 [INF] Manager updating gift 3002
+2026-02-21 23:14:43.887 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:15:03.495 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-21 23:15:03.525 +02:00 [INF] Retrieved 12 purchases
+2026-02-21 23:15:41.957 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:15:44.374 +02:00 [INF] Fetching all donors 
+2026-02-21 23:15:46.376 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:17:28.123 +02:00 [INF] Fetching all donors 
+2026-02-21 23:17:34.695 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:17:34.698 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:17:34.700 +02:00 [INF] Fetching all donors 
+2026-02-21 23:17:37.576 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-21 23:17:37.587 +02:00 [INF] Retrieved 12 purchases
+2026-02-21 23:17:56.204 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:19:15.723 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:20:09.622 +02:00 [INF] User 1002 fetching their purchases
+2026-02-21 23:20:09.634 +02:00 [INF] User 1002 has 4 purchases
+2026-02-21 23:20:56.354 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:21:23.200 +02:00 [INF] Manager initiating draw for Gift ID: 2003
+2026-02-21 23:21:25.745 +02:00 [INF] Email sent successfully to dvori822@gmail.com
+2026-02-21 23:21:25.752 +02:00 [INF] Draw completed successfully. Winner: דבורי
+2026-02-21 23:27:36.467 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:28:01.827 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:28:27.622 +02:00 [INF] Fetching gift with ID: 1002
+2026-02-21 23:28:30.534 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:29:09.654 +02:00 [INF] Fetching gift with ID: 2
+2026-02-21 23:29:18.864 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:30:02.478 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:30:05.881 +02:00 [INF] Fetching gift with ID: 2
+2026-02-21 23:32:00.149 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:32:02.498 +02:00 [INF] Fetching gift with ID: 3002
+2026-02-21 23:32:05.170 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:32:21.134 +02:00 [INF] Fetching gift with ID: 2
+2026-02-21 23:32:36.919 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:33:14.009 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:33:19.385 +02:00 [INF] Fetching gift with ID: 1
+2026-02-21 23:33:37.629 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:33:39.665 +02:00 [INF] Fetching gift with ID: 3002
+2026-02-21 23:36:20.199 +02:00 [INF] Fetching gift with ID: 3002
+2026-02-21 23:38:40.192 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:38:42.045 +02:00 [INF] Fetching gift with ID: 1002
+2026-02-21 23:43:19.515 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:43:56.567 +02:00 [INF] Fetching gift with ID: 1002
+2026-02-21 23:44:56.511 +02:00 [INF] Fetching gift with ID: 1002
+2026-02-21 23:45:18.741 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:46:03.507 +02:00 [INF] Adding item to cart for User: 2002, Gift: 3002
+2026-02-21 23:46:03.540 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 23:46:18.318 +02:00 [INF] Fetching gift with ID: 2003
+2026-02-21 23:47:43.230 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:48:11.561 +02:00 [INF] Fetching gift with ID: 1
+2026-02-21 23:53:24.711 +02:00 [INF] Fetching gift with ID: 1
+2026-02-21 23:57:16.608 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:57:19.814 +02:00 [INF] Adding item to cart for User: 2002, Gift: 3002
+2026-02-21 23:57:19.914 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-21 23:57:22.988 +02:00 [INF] Fetching gift with ID: 3002
+2026-02-21 23:57:37.850 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:57:39.172 +02:00 [INF] Fetching gift with ID: 1
+2026-02-21 23:57:42.125 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:58:06.654 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-21 23:58:15.687 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-21 23:58:15.713 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-21 23:58:15.715 +02:00 [INF] Fetching all donors 

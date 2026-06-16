@@ -1,0 +1,209 @@
+﻿using AutoMapper;
+using server.BLL.Interface;
+using server.DAL;
+using server.DAL.Interface;
+using server.Models;
+using server.Models.DTO;
+using server.Exceptions;
+
+namespace server.BLL
+{
+    public class GiftService : IGiftService
+    {
+        private readonly IGiftDAL _giftDAL;
+        private readonly IMapper _mapper;
+        private readonly ITicketDAL _ticketDAL;
+        private readonly IEmailService _emailService;
+        private readonly ILogger<GiftService> _logger;
+        public GiftService(IGiftDAL giftDAL, IMapper mapper, ITicketDAL ticketDAL,IEmailService emailService, ILogger<GiftService> logger)
+        {
+            _giftDAL = giftDAL;
+            _mapper = mapper;
+            _ticketDAL = ticketDAL;
+            _emailService = emailService;
+            _logger = logger;
+        }
+        public async Task<List<GiftDTO>> GetAdmin(string? name = null, string? donorName = null, int? purchaseCount = null, string? sortBy=null)
+        {
+            // שליפת הנתונים מה-DAL
+            var gifts = await _giftDAL.GetAdmin(name, donorName, purchaseCount,sortBy);
+
+            return _mapper.Map<List<GiftDTO>>(gifts);
+        }
+        
+        public async Task<List<GiftDTO>> GetAll(string? category = null, int? ticketPrice = null)
+        {
+            // שליפת הנתונים מה-DAL
+            var gifts = await _giftDAL.GetAll(category, ticketPrice);
+            return _mapper.Map<List<GiftDTO>>(gifts);
+        }
+        public async Task<GiftDTO?> GetById(int id)
+        {
+            var gift = await _giftDAL.GetById(id);
+            if(gift == null)
+                throw new NotFoundException($"מתנה עם מזהה {id} לא נמצאה.");
+
+            return _mapper.Map<GiftDTO>(gift);
+        }
+        public async Task<int> Post(GiftDTO giftDto)
+        {
+
+           if(giftDto == null)
+                throw new ArgumentNullException(nameof(giftDto));
+
+           var gift = _mapper.Map<Gift>(giftDto);
+           return await _giftDAL.Post(gift);
+        }
+        public async Task<GiftDTO?> Put(int id, GiftDTO giftDto)
+        {
+            var existingGift = await _giftDAL.GetById(id);
+            if (existingGift == null)
+            {
+                throw new NotFoundException($"לא ניתן לעדכן, מתנה {id} לא נמצאה.");
+            }
+
+            var giftToUpdate = _mapper.Map<Gift>(giftDto);
+            giftToUpdate.Id = id; // וידוא שה-ID נשמר
+
+            var updatedGift = await _giftDAL.Put(giftToUpdate);
+            return _mapper.Map<GiftDTO>(updatedGift);
+        }
+
+        public async Task Delete(int id)
+        {
+            // 1. בדיקה האם המתנה קיימת
+            var gift = await _giftDAL.GetById(id);
+            if (gift == null)
+            {
+                throw new NotFoundException($"מתנה {id} לא נמצאה.");
+            }
+
+            // 2. בדיקה עסקית: האם היו רכישות למתנה זו?
+            // לפי הדרישה: "א"א למחוק מתנה לאחר רכישה"
+            bool hasPurchases = await _giftDAL.HasPurches(id);
+            if (hasPurchases)
+            {
+                throw new BusinessException("לא ניתן למחוק מתנה שכבר נרכשו עבורה כרטיסים.");
+            }
+
+            // 3. ביצוע המחיקה
+            await _giftDAL.Delete(id);
+        }
+
+        public async Task<GiftDTO> PerformRaffle(int giftId)
+        {
+            var gift = await _giftDAL.GetById(giftId);
+            if (gift == null)
+                throw new NotFoundException("המתנה לא נמצאה במערכת");
+
+            if (gift.WinnerId != null)
+                throw new BusinessException("ההגרלה למתנה זו כבר התקיימה!");
+
+            var tickets = await _ticketDAL.GetLottoTickets(giftId);
+
+            if (tickets == null || !tickets.Any())
+                throw new BusinessException("לא נרכשו כרטיסים למתנה זו, לא ניתן לבצע הגרלה.");
+
+
+            int totalTickets = tickets.Sum(t => t.Quantity);
+
+            Random rand = new Random();
+            int winningTicketNumber = rand.Next(1, totalTickets + 1);
+
+            int currentCount = 0;
+            User? winner = null;
+
+            foreach (var ticket in tickets)
+            {
+                currentCount += ticket.Quantity;
+                if (currentCount >= winningTicketNumber)
+                {
+                    winner = ticket.Buyer; 
+                    break;
+                }
+            }
+
+            if (winner == null) throw new InternalServerException("שגיאה בחישוב הזוכה");
+
+            await _giftDAL.UpdateWinner(giftId, winner.Id);
+
+            if (gift.Winner != null && !string.IsNullOrEmpty(gift.Winner.Email))
+            {
+                string subject = "מזל טוב! זכית במכירה הסינית! 🎉";
+                string body = $@"
+                    <div style='direction: rtl; text-align: right; font-family: Arial;'>
+                        <h1>שלום {winner.FirstName},</h1>
+                        <p style='font-size: 18px;'>שמחים להודיע לך שזכית בהגרלה על המתנה:</p>
+                        <h2 style='color: blue;'>🎁 {gift.Name} 🎁</h2>
+                        <p>המתנה ממתינה לך במשרדי הארגון.</p>
+                        <br>
+                        <p>בברכה,<br>צוות המכירה הסינית</p>
+                    </div>";
+                try
+                {
+                    await _emailService.SendEmail(gift.Winner.Email, subject, body);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, $"Failed to send email to winner: {gift.Winner.Email} for gift: {gift.Name}");
+                }
+            }
+
+            var updatedGift = await _giftDAL.GetById(giftId);
+            return _mapper.Map<GiftDTO>(updatedGift);
+        }
+        
+
+        // יצירת דוח זוכים
+        public async Task GenerateReport()
+        {
+            // 1. שליפת הנתונים
+            var gifts = await _giftDAL.GetAll();
+
+            // 2. הכנת רשימת השורות לדוח
+            var reportLines = new List<string>();
+
+            // שמירת הזמן הנוכחי למשתנה כדי שיהיה אחיד גם בכותרת וגם בשם הקובץ
+            DateTime now = DateTime.Now;
+
+            reportLines.Add($"דוח מסכם - מכירה סינית - {now:dd/MM/yyyy HH:mm}");
+            reportLines.Add("================================================");
+
+            decimal totalIncome = 0;
+
+            foreach (var gift in gifts)
+            {
+                var income = gift.Tickets.Count(t => t.IsPurchased) * gift.TicketPrice;
+                totalIncome += income;
+
+                string winnerInfo = gift.Winner != null
+                    ? $"{gift.Winner.FirstName} {gift.Winner.LastName} (Tel: {gift.Winner.Phone})"
+                    : "טרם בוצעה הגרלה";
+
+                reportLines.Add($"מתנה: {gift.Name}");
+                reportLines.Add($"   -> זוכה: {winnerInfo}");
+                reportLines.Add($"   -> הכנסות: {income} ש\"ח");
+                reportLines.Add("----------------------------------------");
+            }
+
+            reportLines.Add($"\nסה\"כ הכנסות כלליות: {totalIncome} ש\"ח");
+
+            // 3. יצירת שם קובץ ייחודי עם תאריך ושעה
+            // הפורמט הוא: Report_יום-חודש-שנה_שעה-דקות-שניות.txt
+            string fileName = $"Report_{now:yyyy-MM-dd_HH-mm-ss}.txt";
+
+            // 4. יצירת התיקייה 'Reports' אם היא לא קיימת (כדי לא לבלגן את התיקייה הראשית)
+            string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "Reports");
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(folderPath);
+            }
+
+            // 5. שמירת הקובץ בתוך התיקייה
+            string fullPath = Path.Combine(folderPath, fileName);
+            await File.WriteAllLinesAsync(fullPath, reportLines);
+        }
+
+        
+    }
+}

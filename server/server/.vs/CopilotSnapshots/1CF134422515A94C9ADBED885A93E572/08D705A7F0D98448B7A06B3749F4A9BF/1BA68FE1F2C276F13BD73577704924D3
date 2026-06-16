@@ -1,0 +1,97 @@
+﻿using AutoMapper;
+using server.BLL.Interface;
+using server.DAL.Interface;
+using server.Models;
+using server.Models.DTO;
+using server.Exceptions;
+
+namespace server.BLL
+{
+    public class TicketService : ITicketService
+    {
+        private readonly ITicketDAL _ticketDAL;
+        private readonly IGiftDAL _giftDAL;
+        private readonly IMapper _mapper;
+
+        public TicketService(ITicketDAL ticketDAL, IGiftDAL giftDAL, IMapper mapper)
+        {
+            _ticketDAL = ticketDAL;
+            _giftDAL = giftDAL;
+            _mapper = mapper;
+        }
+
+        public async Task AddToCart(AddToCartDTO dto, int userId)
+        {
+            var gift =await _giftDAL.GetById(dto.GiftId);
+            if (gift == null)
+                throw new NotFoundException("המתנה לא קיימת");
+          
+
+            if (gift.WinnerId != null)
+            {
+                throw new BusinessException("ההגרלה למתנה זו כבר הסתיימה, לא ניתן לרכוש כרטיסים.");
+            }
+
+            var existingTicket = await _ticketDAL.GetTicketInCart(userId, dto.GiftId);
+            if (existingTicket != null)
+            {
+                existingTicket.Quantity += dto.Quantity;
+                await _ticketDAL.Update(existingTicket);
+            }
+            else
+            {
+                // יצירת חדש אם לא קיים
+                var newTicket = _mapper.Map<Ticket>(dto);
+                // את ה-BuyerId אנחנו מכניסים ידנית מהמשתנה שקיבלנו
+                newTicket.BuyerId = userId;
+                newTicket.IsPurchased = false; // ודאי שזה מוגדר
+                await _ticketDAL.Add(newTicket);
+            }
+        }
+
+        public async Task Checkout(int userId)
+        {
+            var cart = await _ticketDAL.GetCartByUserId(userId);
+            if (cart == null || !cart.Any()) throw new BusinessException("סל הקניות ריק");
+
+            await _ticketDAL.PayForCart(userId);
+        }
+
+        public async Task<List<TicketDTO>> GetCart(int userId)
+        {
+            var tickets = await _ticketDAL.GetCartByUserId(userId);
+            // המיפוי כאן קריטי - הוא הופך את הנתונים ל-DTO כולל חישוב מחירים
+            return _mapper.Map<List<TicketDTO>>(tickets);
+        }
+
+     
+        public async Task RemoveFromCart(int ticketId, int userId)
+        {
+            var ticket = await _ticketDAL.GetById(ticketId);
+            if (ticket == null) throw new NotFoundException("הכרטיס לא נמצא");
+
+            if (ticket.BuyerId != userId) throw new UnauthorizedException("גישה נדחתה");
+            if (ticket.IsPurchased) throw new BusinessException("לא ניתן למחוק כרטיס שנרכש");
+
+            await _ticketDAL.Delete(ticketId);
+        }
+
+        public async Task UpdateQuantity(int ticketId, int userId, int quantity)
+        {
+            if (quantity <= 0) throw new BusinessException("כמות חייבת להיות חיובית");
+
+            var ticket = await _ticketDAL.GetById(ticketId);
+            if (ticket == null) throw new NotFoundException("הכרטיס לא נמצא");
+
+            // אימות שהכרטיס שייך למשתמש ושעדיין לא נרכש
+            if (ticket.BuyerId != userId) throw new UnauthorizedException("גישה נדחתה");
+            if (ticket.IsPurchased) throw new BusinessException("לא ניתן לעדכן כרטיס שנרכש");
+
+            ticket.Quantity = quantity;
+            await _ticketDAL.Update(ticket);
+        }
+
+
+ 
+    }
+}

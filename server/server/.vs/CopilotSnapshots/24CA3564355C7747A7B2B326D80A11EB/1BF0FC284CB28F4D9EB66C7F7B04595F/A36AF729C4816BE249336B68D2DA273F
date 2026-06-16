@@ -1,0 +1,46 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "JWT": {
+    "Key": "PutHereAVeryLongSecretKeyThatNoOneCanGuess12345",
+    "Issuer": "ChineseSaleServer",
+    "Audience": "ChineseSaleClient"
+  },
+
+  "Serilog": {
+    "Using": [ "Serilog.Sinks.File" ],
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "Microsoft.AspNetCore": "Warning",
+        "System": "Warning"
+      }
+    },
+    "WriteTo": [
+      {
+        "Name": "File",
+        "Args": {
+          "path": "Logs/ChineseSale-.log",
+          "rollingInterval": "Day",
+          "retainedFileCountLimit": 30,
+          "outputTemplate": "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}"
+        }
+      }
+    ],
+    "Enrich": [ "FromLogContext", "WithMachineName", "WithThreadId" ]
+  },
+
+  "EmailSettings": {
+    "SenderEmail": "theihim40@gmail.com",
+    "SenderPassword": "yunksfhrginsovrm",
+    "Host": "smtp.gmail.com",
+    "Port": "587"
+  }
+}

@@ -1,0 +1,292 @@
+﻿# ?? Quick Test Guide - Purchase Management
+
+## 1?? Login as Manager
+```http
+POST https://localhost:7xxx/api/user/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "12345678"
+}
+```
+**Save the token from response!**
+
+---
+
+## 2?? View All Purchases (Default Sort)
+```http
+GET https://localhost:7xxx/api/purchase
+Authorization: Bearer {your-token}
+```
+
+---
+
+## 3?? View Purchases Sorted by Price
+```http
+GET https://localhost:7xxx/api/purchase?sortBy=price
+Authorization: Bearer {your-token}
+```
+
+**Available Sort Options:**
+- `date` - Most recent first
+- `price` - Highest total price first
+- `buyer` - Alphabetical by buyer name
+- `gift` - Alphabetical by gift name
+
+---
+
+## 4?? View Gift Statistics
+```http
+GET https://localhost:7xxx/api/purchase/statistics
+Authorization: Bearer {your-token}
+```
+
+**Sort Options:**
+- `expensive` - Most expensive gifts first
+- `mostpurchased` - Most tickets sold first
+- `revenue` - Highest revenue first
+- `purchasers` - Most unique buyers first
+
+---
+
+## 5?? View Purchase Summary Dashboard
+```http
+GET https://localhost:7xxx/api/purchase/summary
+Authorization: Bearer {your-token}
+```
+
+**Returns:**
+- Total purchases count
+- Total tickets sold
+- Total revenue (₪)
+- Number of gifts with purchases
+- Number of unique buyers
+
+---
+
+## 6?? View Purchasers for Specific Gift
+```http
+GET https://localhost:7xxx/api/purchase/gift/1
+Authorization: Bearer {your-token}
+```
+
+**Shows:**
+- Gift details
+- List of all purchasers
+- Each purchaser's total tickets
+- Each purchaser's total spent
+- Contact details
+
+---
+
+## 7?? User Views Their Own Purchases
+```http
+GET https://localhost:7xxx/api/purchase/my-purchases
+Authorization: Bearer {user-token}
+```
+*Note: Use a regular user token (not manager)*
+
+---
+
+## 8?? Manager Views Specific User's Purchases
+```http
+GET https://localhost:7xxx/api/purchase/user/5
+Authorization: Bearer {manager-token}
+```
+
+---
+
+## ?? Test Scenario: Complete Flow
+
+### Step 1: Register a User
+```http
+POST /api/user/register
+{
+  "firstName": "Test",
+  "lastName": "User",
+  "email": "test@test.com",
+  "phone": "0501234567",
+  "password": "Test1234"
+}
+```
+
+### Step 2: Login as User
+```http
+POST /api/user/login
+{
+  "email": "test@test.com",
+  "password": "Test1234"
+}
+```
+
+### Step 3: Add Gift to Cart
+```http
+POST /api/ticket/add
+Authorization: Bearer {user-token}
+{
+  "giftId": 1,
+  "quantity": 5
+}
+```
+
+### Step 4: Checkout
+```http
+POST /api/ticket/checkout
+Authorization: Bearer {user-token}
+```
+
+### Step 5: View as Manager
+```http
+GET /api/purchase?sortBy=date
+Authorization: Bearer {manager-token}
+```
+
+### Step 6: View Statistics
+```http
+GET /api/purchase/statistics?sortBy=mostpurchased
+Authorization: Bearer {manager-token}
+```
+
+---
+
+## ?? Expected Responses
+
+### Purchase List Response:
+```json
+[
+  {
+    "id": 1,
+    "giftId": 1,
+    "giftName": "iPhone 15 Pro",
+    "giftImage": "https://...",
+    "buyerId": 5,
+    "buyerName": "Test User",
+    "buyerEmail": "test@test.com",
+    "buyerPhone": "0501234567",
+    "quantity": 5,
+    "pricePerTicket": 25,
+    "totalPrice": 125,
+    "purchaseDate": "2024-01-15T14:30:00"
+  }
+]
+```
+
+### Statistics Response:
+```json
+[
+  {
+    "giftId": 1,
+    "giftName": "iPhone 15 Pro",
+    "categoryName": "Electronics",
+    "donorName": "John Smith",
+    "giftPrice": 5000,
+    "ticketPrice": 25,
+    "totalTicketsSold": 150,
+    "totalPurchasers": 35,
+    "totalRevenue": 3750,
+    "isRaffled": false,
+    "winnerName": null
+  }
+]
+```
+
+### Summary Response:
+```json
+{
+  "totalPurchases": 247,
+  "totalTicketsSold": 1850,
+  "totalRevenue": 45250,
+  "totalGiftsWithPurchases": 18,
+  "totalUniqueBuyers": 95
+}
+```
+
+---
+
+## ? Error Responses
+
+### 401 Unauthorized (No Token):
+```json
+{
+  "message": "לא נמצא מזהה משתמש בטוקן"
+}
+```
+
+### 403 Forbidden (User tries Manager endpoint):
+```json
+{
+  "message": "Access denied"
+}
+```
+
+### 404 Not Found (Gift doesn't exist):
+```json
+{
+  "message": "המתנה לא נמצאה"
+}
+```
+
+---
+
+## ?? Swagger Testing
+
+1. Navigate to: `https://localhost:7xxx/swagger`
+2. Click **Authorize** button (?? icon)
+3. Enter: `Bearer {your-token}`
+4. Click **Authorize**
+5. Test endpoints directly in Swagger UI
+
+---
+
+## ?? Troubleshooting
+
+### "Unauthorized" Error?
+- Check token is valid (not expired)
+- Verify "Bearer " prefix in Authorization header
+- Confirm role is correct for endpoint
+
+### Empty Response?
+- Ensure purchases exist in database
+- Check IsPurchased = true in database
+- Verify gift and user relations exist
+
+### Statistics Show Zero?
+- Ensure checkout was completed (not just added to cart)
+- Check database: `SELECT * FROM Tickets WHERE IsPurchased = 1`
+
+---
+
+## ?? Database Verification
+
+### Check Purchases in Database:
+```sql
+SELECT 
+    t.Id,
+    g.Name as GiftName,
+    u.FirstName + ' ' + u.LastName as BuyerName,
+    t.Quantity,
+    t.IsPurchased,
+    t.PurchaseDate
+FROM Tickets t
+JOIN Gifts g ON t.GiftId = g.Id
+JOIN Users u ON t.BuyerId = u.Id
+WHERE t.IsPurchased = 1
+ORDER BY t.PurchaseDate DESC
+```
+
+---
+
+## ?? Success Indicators
+
+? All endpoints return 200 OK
+? Data matches database records
+? Sorting works correctly
+? Manager can access all endpoints
+? User can only access my-purchases
+? Statistics calculations are accurate
+? Logs are written to file
+
+---
+
+**Happy Testing! ??**

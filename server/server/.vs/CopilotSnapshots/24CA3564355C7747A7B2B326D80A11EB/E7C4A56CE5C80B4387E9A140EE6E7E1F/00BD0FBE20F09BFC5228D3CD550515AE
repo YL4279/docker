@@ -1,0 +1,22 @@
+﻿using server.Models.DTO;
+
+namespace server.BLL.Interface
+{
+    public interface IPurchaseService
+    {
+        // הצגת כל הרכישות עם אפשרות מיון
+        Task<List<PurchaseDTO>> GetAllPurchases(string? sortBy = null);
+        
+        // הצגת רוכשים למתנה מסוימת
+        Task<GiftPurchasersDTO> GetPurchasersByGift(int giftId);
+        
+        // סטטיסטיקות מתנות
+        Task<List<GiftStatisticsDTO>> GetGiftsStatistics(string? sortBy = null);
+        
+        // סיכום כללי
+        Task<PurchaseSummaryDTO> GetPurchaseSummary();
+        
+        // רכישות של משתמש מסוים (למשתמש עצמו או למנהל)
+        Task<List<PurchaseDTO>> GetUserPurchases(int userId);
+    }
+}

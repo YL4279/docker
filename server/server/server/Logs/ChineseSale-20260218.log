@@ -1,0 +1,192 @@
+2026-02-18 00:18:45.932 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 00:19:54.979 +02:00 [INF] Fetching all donors 
+2026-02-18 00:19:58.191 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-18 00:19:59.966 +02:00 [INF] Manager fetching purchasers for gift: 1
+2026-02-18 00:20:00.120 +02:00 [INF] Found 2 purchasers for gift 1
+2026-02-18 00:20:22.676 +02:00 [INF] Manager fetching purchasers for gift: 1002
+2026-02-18 00:20:22.690 +02:00 [INF] Found 2 purchasers for gift 1002
+2026-02-18 00:21:23.863 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-18 00:21:26.422 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-18 00:56:52.254 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-18 00:57:01.863 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-18 01:02:54.113 +02:00 [INF] Fetching all donors 
+2026-02-18 01:02:58.998 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:02:59.009 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:03:12.888 +02:00 [INF] Fetching all donors 
+2026-02-18 01:03:17.173 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:03:39.319 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:04:32.898 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:27:13.549 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:28:20.075 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:28:33.657 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:29:37.239 +02:00 [INF] Fetching all donors 
+2026-02-18 01:30:12.110 +02:00 [INF] Fetching all donors 
+2026-02-18 01:30:28.829 +02:00 [INF] Fetching all donors 
+2026-02-18 01:31:47.523 +02:00 [INF] Fetching all donors 
+2026-02-18 01:32:49.437 +02:00 [INF] Fetching all donors 
+2026-02-18 01:34:28.925 +02:00 [INF] Fetching all donors 
+2026-02-18 01:35:14.907 +02:00 [INF] Fetching all donors 
+2026-02-18 01:35:35.113 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:35:35.124 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:02.476 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:02.484 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:04.623 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:04.628 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:06.803 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:06.808 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:08.701 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:08.706 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:11.288 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:11.292 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:16.108 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:16.118 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:28.463 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:28.468 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:30.606 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:30.611 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:36:34.025 +02:00 [INF] Manager fetching all purchases - Sort: default
+2026-02-18 01:36:34.030 +02:00 [INF] Retrieved 11 purchases
+2026-02-18 01:39:43.314 +02:00 [INF] Fetching all donors 
+2026-02-18 01:41:11.268 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:42:20.677 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:45:38.684 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 01:55:21.731 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:03:15.612 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:03:21.809 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:06:18.438 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:07:46.081 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:07:47.733 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:07:47.773 +02:00 [INF] Cart is empty for user 2002
+2026-02-18 02:07:52.643 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:07:55.490 +02:00 [INF] Adding item to cart for User: 2002, Gift: 2003
+2026-02-18 02:07:55.905 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:07:57.897 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:10:58.072 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:11:19.601 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:11:29.735 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:15:49.039 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:15:49.070 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:17:08.843 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:19:27.574 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:19:38.035 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:20:54.917 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:20:54.931 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:20:57.862 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:20:58.865 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:21:01.878 +02:00 [INF] Adding item to cart for User: 2002, Gift: 2003
+2026-02-18 02:21:01.974 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:21:03.205 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:29:46.846 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:29:56.520 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:32:27.196 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:32:27.204 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:32:32.235 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:32:35.439 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:32:35.445 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:32:36.123 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:36:30.252 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:36:30.288 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:44:43.433 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:44:43.462 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:45:29.572 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:45:29.597 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:49:01.074 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:49:01.084 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:49:23.735 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:49:27.257 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 02:49:27.265 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 02:49:29.438 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:49:34.598 +02:00 [INF] Removing item 4006 from cart for user: 2002
+2026-02-18 02:49:34.706 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:49:34.714 +02:00 [INF] Cart is empty for user 2002
+2026-02-18 02:49:37.570 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:55:55.680 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 02:55:55.717 +02:00 [INF] Cart is empty for user 2002
+2026-02-18 02:55:58.194 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 02:56:00.535 +02:00 [INF] Adding item to cart for User: 2002, Gift: 2003
+2026-02-18 02:56:00.641 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 04:08:03.567 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 04:18:24.083 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 04:18:47.366 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 04:18:51.307 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 04:18:58.535 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 04:18:58.546 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 04:21:41.995 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 04:48:03.465 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 04:51:10.486 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 04:51:29.691 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 15:26:09.080 +02:00 [INF] Starting ChineseSale Web API
+2026-02-18 15:43:18.823 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 15:49:49.175 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 15:50:21.767 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 15:50:24.605 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 15:50:34.229 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:04:28.055 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:35:26.502 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:35:27.360 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 16:35:34.494 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:35:34.502 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 16:35:37.855 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:35:37.864 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 16:35:38.740 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:35:38.746 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 16:35:52.752 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:35:59.224 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:36:09.591 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:38:33.259 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:38:54.013 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:39:03.957 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:39:37.807 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:42:33.829 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:42:33.843 +02:00 [INF] User 2002 has 6 purchases
+2026-02-18 16:42:36.467 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:42:44.284 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:43:49.255 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:44:39.386 +02:00 [INF] Starting checkout process for user: 2002
+2026-02-18 16:44:39.616 +02:00 [INF] Checkout completed successfully for user: 2002
+2026-02-18 16:44:43.410 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:44:43.419 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 16:46:41.779 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:46:41.793 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 16:46:45.151 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:46:45.167 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 16:48:32.091 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:48:32.095 +02:00 [INF] Cart is empty for user 2002
+2026-02-18 16:49:31.511 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 16:52:46.123 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 16:52:46.144 +02:00 [INF] Cart is empty for user 2002
+2026-02-18 16:53:21.629 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 16:53:45.052 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 16:53:45.058 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 16:57:25.845 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 16:57:32.549 +02:00 [INF] Fetching all donors 
+2026-02-18 17:02:43.660 +02:00 [INF] Fetching all donors 
+2026-02-18 17:03:12.814 +02:00 [INF] Fetching all donors 
+2026-02-18 17:03:58.784 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:04:00.880 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 17:04:00.888 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 17:06:20.294 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:07:21.007 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 17:07:21.016 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 17:08:06.684 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:08:13.923 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 17:08:13.935 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 17:14:04.100 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 17:14:04.137 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 17:21:24.336 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:29:15.473 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 17:29:15.495 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 17:29:19.210 +02:00 [INF] Fetching cart for user id: 2002
+2026-02-18 17:29:19.218 +02:00 [INF] Cart is empty for user 2002
+2026-02-18 17:29:22.060 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:29:32.815 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 17:29:32.821 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 17:34:23.557 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:47:07.983 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:51:25.614 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-18 17:56:06.899 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 17:56:06.910 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 18:18:11.638 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 18:18:12.689 +02:00 [INF] User 2002 has 7 purchases
+2026-02-18 18:31:10.947 +02:00 [INF] User 2002 fetching their purchases
+2026-02-18 18:31:11.008 +02:00 [INF] User 2002 has 7 purchases

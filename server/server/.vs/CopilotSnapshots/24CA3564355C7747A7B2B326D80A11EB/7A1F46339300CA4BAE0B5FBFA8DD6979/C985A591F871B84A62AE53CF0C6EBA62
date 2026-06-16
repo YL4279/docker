@@ -1,0 +1,16 @@
+﻿using server.Models.DTO;
+
+namespace server.BLL.Interface
+{
+    public interface ICartService
+    {
+        // ניהול סל קניות
+        Task AddToCart(AddToCartDTO addToCartDto, int userId);
+        Task<List<TicketDTO>> GetCart(int userId);
+        Task UpdateQuantity(int ticketId, int userId, int quantity);
+        Task RemoveFromCart(int ticketId, int userId);
+
+        // רכישה
+        Task Checkout(int userId);
+    }
+}

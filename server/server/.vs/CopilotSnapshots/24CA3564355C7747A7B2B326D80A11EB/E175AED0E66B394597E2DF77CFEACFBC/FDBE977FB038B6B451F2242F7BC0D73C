@@ -1,0 +1,73 @@
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using server.BLL.Interface;
+using server.DAL.Interface;
+using server.Exceptions;
+using server.Models.DTO;
+
+namespace server.BLL
+{
+    public class PurchaseService : IPurchaseService
+    {
+        private readonly ITicketDAL _ticketDAL;
+        private readonly IGiftDAL _giftDAL;
+        private readonly IMapper _mapper;
+
+        public PurchaseService(ITicketDAL ticketDAL, IGiftDAL giftDAL, IMapper mapper)
+        {
+            _ticketDAL = ticketDAL;
+            _giftDAL = giftDAL;
+            _mapper = mapper;
+        }
+
+        public async Task<List<PurchaseDTO>> GetAllPurchases(
+            string? sortBy = null,
+            string? giftNameFilter = null,
+            string? donorNameFilter = null)
+        {
+            // הסינון והמיון מתבצעים ב-SQL דרך ה-DAL - כמו ב-GiftService!
+            var purchases = await _ticketDAL.GetAllPurchases(sortBy, giftNameFilter, donorNameFilter);
+            
+            // רק מיפוי ל-DTO - אין צורך במיון כי זה כבר נעשה ב-DAL
+            return _mapper.Map<List<PurchaseDTO>>(purchases);
+        }
+
+        public async Task<GiftPurchasersDTO> GetPurchasersByGift(int giftId)
+        {
+            var gift = await _giftDAL.GetById(giftId);
+            if (gift == null)
+                throw new NotFoundException("המתנה לא נמצאה");
+
+            var tickets = await _ticketDAL.GetPurchasesByGiftId(giftId);
+
+            // קיבוץ לפי קונה
+            var purchaserGroups = tickets
+                .GroupBy(t => new { t.BuyerId, t.Buyer?.FirstName, t.Buyer?.LastName, t.Buyer?.Email, t.Buyer?.Phone })
+                .Select(g => new PurchaserDetailDTO
+                {
+                    UserId = g.Key.BuyerId,
+                    Name = $"{g.Key.FirstName} {g.Key.LastName}",
+                    Email = g.Key.Email,
+                    Phone = g.Key.Phone,
+                    TotalTickets = g.Sum(t => t.Quantity),
+                    TotalSpent = g.Sum(t => t.Quantity * t.Gift!.TicketPrice),
+                    FirstPurchaseDate = g.Min(t => t.PurchaseDate)
+                })
+                .OrderByDescending(p => p.TotalTickets)
+                .ToList();
+
+            return new GiftPurchasersDTO
+            {
+                GiftId = giftId,
+                GiftName = gift.Name,
+                Purchasers = purchaserGroups
+            };
+        }
+
+        public async Task<List<PurchaseDTO>> GetUserPurchases(int userId)
+        {
+            var purchases = await _ticketDAL.GetPurchasesByUserId(userId);
+            return _mapper.Map<List<PurchaseDTO>>(purchases);
+        }
+    }
+}

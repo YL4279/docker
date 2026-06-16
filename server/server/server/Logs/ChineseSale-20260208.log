@@ -1,0 +1,80 @@
+2026-02-08 00:01:35.572 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 00:01:38.965 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-08 00:01:39.558 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 00:01:42.643 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 00:04:52.375 +02:00 [INF] Fetching all donors 
+2026-02-08 00:43:05.260 +02:00 [INF] Fetching all donors 
+2026-02-08 01:27:17.784 +02:00 [INF] Fetching all donors 
+2026-02-08 02:09:03.529 +02:00 [INF] Fetching all donors 
+2026-02-08 02:19:07.468 +02:00 [INF] Fetching all donors 
+2026-02-08 02:21:40.532 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:21:41.800 +02:00 [INF] Fetching all donors 
+2026-02-08 02:21:45.014 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:29:37.963 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:29:58.627 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:30:06.264 +02:00 [INF] Fetching all donors 
+2026-02-08 02:30:09.104 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:30:13.479 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:30:14.023 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:30:17.563 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:30:24.388 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:30:26.247 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:30:47.733 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:31:22.703 +02:00 [INF] Fetching all donors 
+2026-02-08 02:34:48.598 +02:00 [INF] Fetching all donors 
+2026-02-08 02:35:11.599 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:37:14.711 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:39:03.329 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:39:15.670 +02:00 [INF] Fetching all donors 
+2026-02-08 02:39:38.962 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:39:45.773 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:39:56.383 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:44:59.621 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:45:23.983 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:45:32.260 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:45:47.478 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:46:50.004 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:48:06.061 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:50:13.481 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:52:48.159 +02:00 [INF] Fetching all donors 
+2026-02-08 02:52:52.604 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:52:56.400 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:52:58.185 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:54:37.297 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:54:44.796 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:54:52.718 +02:00 [INF] Fetching all donors 
+2026-02-08 02:54:56.204 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:55:06.674 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:55:09.475 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:55:10.871 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:55:12.965 +02:00 [INF] Fetching all donors 
+2026-02-08 02:55:15.003 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:55:27.792 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:57:06.091 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:57:34.106 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:57:40.627 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:57:44.496 +02:00 [INF] Fetching all donors 
+2026-02-08 02:57:48.454 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 02:57:54.538 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 02:57:59.660 +02:00 [INF] Fetching all donors 
+2026-02-08 02:58:04.393 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:58:20.974 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:59:30.569 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 02:59:33.940 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 02:59:49.801 +02:00 [INF] Fetching all donors 
+2026-02-08 03:00:07.590 +02:00 [INF] Fetching all donors 
+2026-02-08 03:02:30.175 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 03:03:29.229 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 03:04:28.289 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 03:04:29.085 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-08 03:04:44.716 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 03:05:23.931 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 03:05:39.203 +02:00 [INF] Fetching all donors 
+2026-02-08 03:06:00.508 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 03:07:33.094 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-08 03:11:23.550 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-08 03:11:28.543 +02:00 [INF] Fetching all donors 
+2026-02-08 03:11:33.255 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 03:12:31.354 +02:00 [INF] Fetching all donors 
+2026-02-08 03:12:52.258 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-08 03:21:25.399 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null

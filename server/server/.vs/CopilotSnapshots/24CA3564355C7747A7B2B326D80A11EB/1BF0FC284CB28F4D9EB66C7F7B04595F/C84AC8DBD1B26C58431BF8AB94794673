@@ -1,0 +1,87 @@
+﻿using Microsoft.EntityFrameworkCore;
+using server.DAL.Interface;
+using server.Models;
+
+namespace server.DAL
+{
+    public class TicketDAL : ITicketDAL
+    {
+        private readonly ChineseSaleContext saleContext;
+        public TicketDAL(ChineseSaleContext context)
+        {
+            saleContext = context;
+        }
+
+        // ניהול סל קניות
+        public async Task<Ticket?> GetTicketInCart(int userId, int giftId)
+        {
+            return await saleContext.Tickets
+                .FirstOrDefaultAsync(t => t.BuyerId == userId && t.GiftId == giftId && !t.IsPurchased);
+        }
+      
+        public async Task Add(Ticket ticket)
+        {
+            await saleContext.Tickets.AddAsync(ticket);
+            await saleContext.SaveChangesAsync();
+        }
+
+        public async Task Update(Ticket ticket)
+        {
+
+            saleContext.Tickets.Update(ticket);
+            await saleContext.SaveChangesAsync();
+        }
+
+        public async Task Delete(int id)
+        {
+            var ticket = await saleContext.Tickets.FindAsync(id);
+            if (ticket != null)
+            {
+                saleContext.Tickets.Remove(ticket);
+                await saleContext.SaveChangesAsync();
+            }
+        }
+
+        public async Task<Ticket?> GetById(int id)
+        {
+            return await saleContext.Tickets.FindAsync(id);
+        }
+
+        public async Task<List<Ticket>> GetCartByUserId(int userId)
+        {
+           return await saleContext.Tickets
+                .Include(t => t.Gift) // מביא את פרטי המתנה להצגה בסל
+                .Where(t => t.BuyerId == userId && !t.IsPurchased)
+                .ToListAsync();
+        }
+
+        // הגרלה
+        public async Task<List<Ticket>> GetLottoTickets(int giftId)
+        {
+            return await saleContext.Tickets
+                .Include(t => t.Buyer)
+                .Where(t => t.GiftId == giftId && t.IsPurchased)
+                .ToListAsync();
+        }
+
+        // רכישה
+        public async Task PayForCart(int userId)
+        {
+            var cartTickets = await saleContext.Tickets
+                .Where(t => t.BuyerId == userId && !t.IsPurchased)
+                .ToListAsync();
+
+            if (cartTickets.Any())
+            {
+                foreach (var ticket in cartTickets)
+                {
+                    ticket.IsPurchased = true;
+                    ticket.PurchaseDate = DateTime.Now;
+                }
+                await saleContext.SaveChangesAsync();
+            }
+        }
+
+     
+    }
+}

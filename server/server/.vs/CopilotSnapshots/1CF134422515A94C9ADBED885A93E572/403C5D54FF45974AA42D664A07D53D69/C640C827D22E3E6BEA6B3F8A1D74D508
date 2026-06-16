@@ -1,0 +1,81 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using server.BLL.Interface;
+using server.Models.DTO;
+
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace server.Controllers
+{
+
+    [Route("api/[controller]")]
+    [ApiController]
+    public class CategoryController : ControllerBase
+    {
+        private readonly ICategoryService _categoryService;
+        private readonly ILogger<CategoryController> _logger; // הזרקת הלוגר
+
+        public CategoryController(ICategoryService categoryService, ILogger<CategoryController> logger)
+        {
+            _categoryService = categoryService;
+            _logger = logger;
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<List<CategoryDTO>>> GetAll()
+        {
+            _logger.LogInformation("Attempting to retrieve all categories.");
+            var categories = await _categoryService.GetAllCategories();
+            return Ok(categories);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "Manager")]
+        public async Task<ActionResult> Add(CategoryDTO categoryDto)
+        {
+            _logger.LogInformation("Manager is attempting to add a new category: {CategoryName}", categoryDto.Name);
+
+            try
+            {
+                await _categoryService.Post(categoryDto);
+                _logger.LogInformation("Category {CategoryName} added successfully.", categoryDto.Name);
+                return Ok(new { message = "Category added successfully" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                // לוג של אזהרה עבור לוגיקה עסקית (כמו שם כפול)
+                _logger.LogWarning("Failed to add category: {ErrorMessage}", ex.Message);
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                // לוג של שגיאה קריטית (בעיה ב-DB, תקשורת וכו')
+                _logger.LogError(ex, "An error occurred while adding category {CategoryName}", categoryDto.Name);
+                return StatusCode(500, "Internal server error");
+            }
+        }
+        //[HttpDelete]
+        //[Authorize(Roles = "manager")]
+        //public async Task<ActionResult> Delete(int id) // מקבלים int ולא DTO
+        //{
+        //    _logger.LogInformation("Manager is attempting to delete category with ID: {CategoryId}", id);
+        //    try
+        //    {
+        //        await _categoryService.Delete(id);
+        //        _logger.LogInformation("Category with ID {CategoryId} deleted successfully.", id);
+        //        return Ok(new { message = "Category deleted successfully" });
+        //    }
+        //    catch (InvalidOperationException ex)
+        //    {
+        //        // כאן תיתפס השגיאה אם יש מתנות ששייכות לקטגוריה הזו
+        //        _logger.LogWarning("Validation failed for deleting category {CategoryId}: {ErrorMessage}", id, ex.Message);
+        //        return BadRequest(new { message = ex.Message });
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _logger.LogError(ex, "An error occurred while deleting category with ID {CategoryId}", id);
+        //        return StatusCode(500, "Internal server error");
+        //    }
+        //}
+    }
+}

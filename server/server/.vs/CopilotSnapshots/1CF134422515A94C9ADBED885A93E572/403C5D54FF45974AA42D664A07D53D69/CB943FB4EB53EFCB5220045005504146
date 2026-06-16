@@ -1,0 +1,229 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using server.BLL;
+using server.BLL.Interface;
+using server.Models;
+using server.Models.DTO;
+using System.Threading.Tasks;
+
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace server.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class GiftController : ControllerBase
+    {
+        private readonly IGiftService _giftService;
+        private readonly ILogger<GiftController> _logger;
+        private readonly IEmailService _emailService;
+        public GiftController(IGiftService giftService, ILogger<GiftController> logger, IEmailService emailService)
+        {
+            _giftService = giftService;
+            _logger = logger;
+            _emailService = emailService;
+        }
+
+
+        // GET: api/<GiftController>
+        [HttpGet]
+        public async Task<ActionResult<List<GiftDTO>>> GetAll([FromQuery] string? category, [FromQuery] int? ticketPrice)
+        {
+            _logger.LogInformation("Fetching all gifts with filters: category={category}, ticketPrice={ticketPrice}", category, ticketPrice);
+            var gifts = await _giftService.GetAll(category, ticketPrice);
+            return Ok(gifts);
+        }
+        [HttpGet("Manager")]
+        [Authorize(Roles = "Manager")]
+        public async Task<ActionResult<List<GiftDTO>>> GetAdmin([FromQuery] string? name, [FromQuery] string? donor, [FromQuery] int? minPurchases)
+        {
+            _logger.LogInformation("Fetching all gifts with filters: Name={Name}, Donor={Donor}, MinPurchases={MinPurchases}", name, donor, minPurchases);
+            var gifts = await _giftService.GetAdmin(name, donor, minPurchases);
+            return Ok(gifts);
+        }
+
+        // GET api/<GiftController>/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<GiftDTO>> Get(int id)
+        {
+            try
+            {
+                _logger.LogInformation("Fetching gift with ID: {Id}", id);
+                var gift = await _giftService.GetById(id);
+                return Ok(gift);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning(ex.Message);
+                return NotFound(ex.Message);
+            }
+        }
+
+        // POST api/<GiftController>
+        [HttpPost]
+        [Authorize(Roles = "Manager")]
+        public async Task<ActionResult> Add([FromBody] GiftDTO giftDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            try
+            {
+                _logger.LogInformation("Manager adding new gift: {GiftName}", giftDto.Name);
+                var newId = await _giftService.Post(giftDto);
+                return CreatedAtAction(nameof(Get), new { id = newId }, giftDto);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error adding gift");
+                var errorMsg = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    errorMsg += " | Inner Error: " + ex.InnerException.Message;
+                }
+                return BadRequest(errorMsg);
+            }
+        }
+
+        // PUT api/<GiftController>/5
+        [HttpPut("{id}")]
+        [Authorize(Roles = "Manager")]
+        public async Task<ActionResult> Put(int id, [FromBody] GiftDTO giftDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                _logger.LogInformation("Manager updating gift {Id}", id);
+                var updatedGift = await _giftService.Put(id, giftDto);
+                return Ok(updatedGift);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                // שגיאה עסקית "רגילה" - אין בעיה להחזיר למשתמש כי זה מידע לא רגיש
+                _logger.LogWarning("Update failed: Gift {Id} not found", id);
+                return NotFound("המתנה המבוקשת לא נמצאה במערכת.");
+            }
+            catch (Exception ex)
+            {              
+                _logger.LogError(ex, "CRITICAL ERROR: Failed to update gift {Id}. Data: {@GiftDto}", id, giftDto);
+
+                return StatusCode(500, new { message = "אירעה שגיאה פנימית בעת עדכון המתנה. אנא פנו לתמיכה טכנית." });
+          
+            }
+        }
+        // DELETE api/<GiftController>/5
+        [HttpDelete("{id}")]
+        [Authorize(Roles = "Manager")]
+        public async Task<ActionResult> Delete(int id)
+        {
+            try
+            {
+                _logger.LogInformation("Manager deleting gift {Id}", id);
+                await _giftService.Delete(id);
+                return Ok(new { message = "Gift deleted successfully" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                // שגיאה עסקית - למשל ניסיון למחוק מתנה שנרכשה
+                _logger.LogWarning("Delete failed: {Message}", ex.Message);
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting gift {Id}", id);
+                return StatusCode(500, "Internal server error");
+            }
+
+        }
+
+
+        // ביצוע הגרלה למתנה
+        // POST api/gift/draw/5
+        [HttpPost("draw/{id}")]
+        [Authorize(Roles = "Manager")] 
+        public async Task<ActionResult<GiftDTO>> PerformRaffle(int id)
+        {
+            // 1. לוג תיעוד - מי המנהל שניסה לבצע הגרלה
+            _logger.LogInformation("Manager initiating draw for Gift ID: {Id}", id);
+
+            try
+            {
+                // קריאה לשירות שמבצע את האלגוריתם
+                var giftWithWinner = await _giftService.PerformRaffle(id);
+
+                _logger.LogInformation("Draw completed successfully. Winner: {WinnerName}", giftWithWinner.WinnerName);
+                return Ok(giftWithWinner);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning("Draw failed: Gift {Id} not found", id);
+                return NotFound(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                // שגיאות עסקיות: אין כרטיסים, או שכבר בוצעה הגרלה
+                _logger.LogWarning("Draw failed for Gift {Id}: {Message}", id, ex.Message);
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Critical error performing draw for Gift {Id}", id);
+                return StatusCode(500, "שגיאה בביצוע ההגרלה");
+            }
+        }
+
+        //יצירת דוחות
+        [HttpGet("report")]
+        [Authorize(Roles = "Manager")] // רק מנהל יכול להפיק דוחות
+        public async Task<ActionResult> GenerateReport()
+        {
+            try
+            {
+                await _giftService.GenerateReport();
+                return Ok(new { message = "הדוח נוצר בהצלחה ונשמר בשרת בתיקיית Reports" });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error generating report");
+                return BadRequest("שגיאה ביצירת הדוח: " + ex.Message);
+            }
+        }
+
+        // בדיקת מערכת המיילים
+        [HttpPost("test-email")]
+        [Authorize(Roles = "Manager")] // כדאי להשאיר כדי שרק את תוכלי לבדוק
+        public async Task<ActionResult> TestEmailSystem(string targetEmail)
+        {
+            // בדיקה פשוטה שהמייל לא ריק
+            if (string.IsNullOrEmpty(targetEmail))
+                return BadRequest("נא להזין כתובת מייל לבדיקה");
+
+            try
+            {
+                var subject = "בדיקת מערכת - מכירה סינית 🛠️";
+                var body = @"
+            <div style='direction: rtl; text-align: right; font-family: Arial;'>
+                <h1>זהו מייל בדיקה</h1>
+                <p>אם אתם רואים את ההודעה הזו - <b>הגדרות ה-SMTP תקינות!</b> ✅</p>
+                <p>אפשר להמשיך להגרלה בראש שקט.</p>
+            </div>";
+
+                // קריאה ישירה לשירות המייל
+                await _emailService.SendEmail(targetEmail, subject, body);
+
+                return Ok($"המייל נשלח בהצלחה לכתובת: {targetEmail}");
+            }
+            catch (Exception ex)
+            {
+                // החזרת השגיאה המדויקת למסך כדי שתדעי מה לא בסדר (סיסמה/פורט/חסימה)
+                return BadRequest($"שגיאה בשליחת המייל: {ex.Message} | {ex.InnerException?.Message}");
+            }
+        }
+
+    }
+}

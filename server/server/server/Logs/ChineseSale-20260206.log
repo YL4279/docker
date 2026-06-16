@@ -1,0 +1,579 @@
+2026-02-06 02:49:37.175 +02:00 [INF] Starting ChineseSale Web API
+2026-02-06 03:32:23.648 +02:00 [INF] Starting ChineseSale Web API
+2026-02-06 03:43:18.834 +02:00 [INF] Starting ChineseSale Web API
+2026-02-06 05:12:32.228 +02:00 [INF] Starting ChineseSale Web API
+2026-02-06 05:16:15.359 +02:00 [INF] Starting ChineseSale Web API
+2026-02-06 05:16:34.860 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:16:51.691 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:24:57.205 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:25:53.317 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:27:21.440 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-06 05:27:22.294 +02:00 [INF] Fetching all donors 
+2026-02-06 05:27:23.124 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-06 05:30:28.320 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:30:42.668 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:52:29.912 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:52:30.451 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-06 05:52:31.241 +02:00 [INF] Fetching all donors 
+2026-02-06 05:52:37.975 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-06 05:52:38.668 +02:00 [INF] Fetching all donors 
+2026-02-06 05:52:39.309 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-06 05:52:40.022 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:53:57.779 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:54:11.521 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:54:11.547 +02:00 [INF] Cart is empty for user 1002
+2026-02-06 05:54:13.404 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:55:52.353 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:55:54.941 +02:00 [INF] Adding item to cart for User: 1002, Gift: 1
+2026-02-06 05:55:55.388 +02:00 [WRN] Handled exception: ההגרלה למתנה זו כבר הסתיימה, לא ניתן לרכוש כרטיסים.
+server.Exceptions.BusinessException: ההגרלה למתנה זו כבר הסתיימה, לא ניתן לרכוש כרטיסים.
+   at server.BLL.CartService.AddToCart(AddToCartDTO dto, Int32 userId) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 31
+   at server.Controllers.CartController.AddToCart(AddToCartDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 53
+   at lambda_method156(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:11.299 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 05:56:11.547 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:56:15.766 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 05:56:15.798 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:56:18.089 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:56:22.878 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:23.012 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:25.015 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:25.191 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:28.072 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:28.264 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:29.638 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:29.816 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:30.647 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:30.810 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:31.747 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:31.900 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:35.293 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:56:37.024 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:37.174 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:56:39.204 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:56:39.337 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:57:34.271 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:57:39.994 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:59:34.490 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:59:37.172 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 05:59:41.195 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 05:59:41.221 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:59:45.514 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 05:59:47.285 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:59:47.440 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:59:57.334 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:59:57.487 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 05:59:58.228 +02:00 [INF] Updating cart item quantity. ItemId: 0, User: 1002
+2026-02-06 05:59:58.396 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 92
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method461(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:02:24.241 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:26.199 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:26.218 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:28.698 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:28.724 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:30.622 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:30.645 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:31.422 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:31.439 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:32.005 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:32.040 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:32.631 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:32.661 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:33.642 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:33.665 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:35.973 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:35.989 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:38.145 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:38.159 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:38.476 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:38.500 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:02:48.165 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:02:48.194 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:27.727 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:27.767 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:29.797 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:29.821 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:30.900 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:30.923 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:31.780 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:31.796 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:32.337 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:32.357 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:32.784 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:32.806 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:33.285 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:33.308 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:09:34.075 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:09:34.101 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:10:45.122 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:10:46.428 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:10:57.713 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:11:09.082 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:11:49.317 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:12:33.014 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:12:46.232 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:12:47.252 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:12:54.279 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:12:56.819 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 06:12:56.840 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:12:59.424 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:15:08.336 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:15:10.174 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:15:34.074 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:16:03.970 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:16:04.469 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:16:05.103 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:16:10.241 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:16:14.679 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 06:16:14.701 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:16:15.540 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 06:16:15.560 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:16:17.701 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:16:19.268 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:16:44.045 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:16:46.393 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 06:16:46.434 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:16:47.619 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 06:16:47.642 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:17:38.978 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:17:40.585 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:40:12.391 +02:00 [INF] Starting ChineseSale Web API
+2026-02-06 06:40:29.230 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:40:33.838 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:40:38.343 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:41:20.379 +02:00 [INF] Removing item 2 from cart for user: 1002
+2026-02-06 06:41:20.434 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:41:20.442 +02:00 [INF] Cart is empty for user 1002
+2026-02-06 06:41:41.015 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:41:43.529 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 06:41:43.746 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:41:46.573 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:43:22.423 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:43:24.126 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-06 06:44:12.335 +02:00 [INF] Manager adding new gift: סט מצעים זוגי 
+2026-02-06 06:44:12.415 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-06 06:44:19.615 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:44:24.058 +02:00 [INF] Adding item to cart for User: 1002, Gift: 1002
+2026-02-06 06:44:24.088 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:44:27.391 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:47:09.387 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:47:21.964 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:47:33.540 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:47:33.798 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:47:48.555 +02:00 [INF] Updating cart item quantity. ItemId: 1002, User: 1002
+2026-02-06 06:47:48.723 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:48:07.392 +02:00 [INF] Removing item 3 from cart for user: 1002
+2026-02-06 06:48:07.428 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:48:09.471 +02:00 [INF] Removing item 4 from cart for user: 1002
+2026-02-06 06:48:09.486 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:48:09.491 +02:00 [INF] Cart is empty for user 1002
+2026-02-06 06:48:25.968 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 06:48:28.213 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 06:48:28.285 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:48:29.772 +02:00 [INF] Adding item to cart for User: 1002, Gift: 1002
+2026-02-06 06:48:29.818 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:48:35.020 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:48:53.919 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:48:54.120 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:48:58.706 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:48:58.874 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:49:18.494 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:49:18.657 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:49:30.794 +02:00 [INF] Updating cart item quantity. ItemId: 1002, User: 1002
+2026-02-06 06:49:30.967 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:49:32.168 +02:00 [INF] Updating cart item quantity. ItemId: 1002, User: 1002
+2026-02-06 06:49:32.324 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 06:49:38.957 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-06 06:50:08.666 +02:00 [INF] Manager updating gift 1002
+2026-02-06 06:50:08.702 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null
+2026-02-06 06:50:15.929 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:52:44.220 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:52:50.420 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:52:52.593 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 06:52:55.088 +02:00 [INF] Updating cart item quantity. ItemId: 2, User: 1002
+2026-02-06 06:52:55.247 +02:00 [WRN] Handled exception: הפריט לא נמצא בסל
+server.Exceptions.NotFoundException: הפריט לא נמצא בסל
+   at server.BLL.CartService.UpdateQuantity(Int32 itemId, Int32 userId, Int32 quantity) in C:\Users\User\Desktop\Chinese Sale\server\server\BLL\CartService.cs:line 93
+   at server.Controllers.CartController.UpdateQuantity(UpdateCartItemDTO dto) in C:\Users\User\Desktop\Chinese Sale\server\server\Controllers\CartController.cs:line 97
+   at lambda_method117(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at server.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\User\Desktop\Chinese Sale\server\server\Middleware\ExceptionHandlingMiddleware.cs:line 28
+2026-02-06 07:00:55.167 +02:00 [INF] Starting ChineseSale Web API
+2026-02-06 07:01:10.081 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:01:15.355 +02:00 [INF] Removing item 6 from cart for user: 1002
+2026-02-06 07:01:15.653 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:01:19.490 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:03:33.957 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 07:03:42.113 +02:00 [INF] Adding item to cart for User: 1002, Gift: 2
+2026-02-06 07:03:42.249 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:03:48.406 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:04:05.681 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:04:13.990 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:04:15.939 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 07:04:19.279 +02:00 [INF] Adding item to cart for User: 1002, Gift: 1002
+2026-02-06 07:04:19.514 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:04:23.745 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:04:29.317 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:04:41.852 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 07:04:42.833 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:05:16.575 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:05:54.670 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:06:18.979 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:10:53.037 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:11:35.616 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:11:38.631 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:18:52.748 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:18:58.065 +02:00 [INF] Updating cart item quantity. ItemId: 5, User: 1002
+2026-02-06 07:19:03.237 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:19:06.930 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:19:19.180 +02:00 [INF] Updating cart item quantity. ItemId: 5, User: 1002
+2026-02-06 07:19:20.217 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:19:21.871 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:19:25.531 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:20:58.813 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:20:59.194 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:21:02.023 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:21:03.657 +02:00 [INF] Updating cart item quantity. ItemId: 5, User: 1002
+2026-02-06 07:21:06.412 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:24:21.924 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:25:33.453 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:09.028 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:15.766 +02:00 [INF] Updating cart item quantity. ItemId: 5, User: 1002
+2026-02-06 07:26:15.786 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:16.770 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:26:16.798 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:17.632 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:26:17.667 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:18.342 +02:00 [INF] Updating cart item quantity. ItemId: 5, User: 1002
+2026-02-06 07:26:18.374 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:19.125 +02:00 [INF] Updating cart item quantity. ItemId: 5, User: 1002
+2026-02-06 07:26:19.212 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:19.789 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:26:19.817 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:30.936 +02:00 [INF] Removing item 5 from cart for user: 1002
+2026-02-06 07:26:30.958 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:36.784 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:26:36.810 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:37.050 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:26:37.078 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:44.011 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:26:44.031 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:48.721 +02:00 [INF] Updating cart item quantity. ItemId: 7, User: 1002
+2026-02-06 07:26:48.750 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:26:56.626 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 07:26:57.721 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:27:00.555 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 07:27:01.433 +02:00 [INF] Fetching cart for user id: 1002
+2026-02-06 07:27:02.445 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-06 07:27:03.079 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-06 07:27:04.284 +02:00 [INF] Fetching all donors 
+2026-02-06 07:27:05.028 +02:00 [INF] Fetching all gifts with filters: Name=null, Donor=null, MinPurchases=null

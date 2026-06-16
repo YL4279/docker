@@ -1,0 +1,8 @@
+2026-02-07 23:46:28.668 +02:00 [INF] Starting ChineseSale Web API
+2026-02-07 23:48:08.983 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-07 23:49:05.096 +02:00 [INF] Attempting to retrieve all categories.
+2026-02-07 23:49:05.966 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-07 23:49:09.377 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-07 23:49:32.005 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-07 23:57:12.991 +02:00 [INF] Fetching all gifts with filters: category=null, ticketPrice=null
+2026-02-07 23:57:23.750 +02:00 [INF] Fetching cart for user id: 1002

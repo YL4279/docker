@@ -1,133 +1,161 @@
 ﻿<p-toast></p-toast>
 
-<div class="purchases-container surface-ground min-h-screen" dir="rtl">
-    <!-- Header Section -->
-    <div class="purchase-card" style="margin-bottom: 0.75rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-            <div>
-                <h2 style="font-size: 1.3rem; font-weight: 700; color: #1f2937; margin: 0 0 0.15rem 0; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="pi pi-shopping-cart" style="color: #d4af37; font-size: 1.2rem;"></i>
-                    📋 רכישות המערכת
-                </h2>
-                <p style="color: #6b7280; margin: 0; font-size: 0.85rem;">כל הרכישות של כרטיסים להגרלות</p>
+<div class="purchases-container min-h-screen" dir="rtl">
+
+    <!-- ═══ HERO HEADER ═══ -->
+    <div class="hero-header">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-content">
+            <div class="hero-title-block">
+                <div class="hero-icon-wrap">
+                    <i class="pi pi-shopping-bag"></i>
+                </div>
+                <div>
+                    <h1 class="hero-title">רכישות המערכת</h1>
+                    <p class="hero-subtitle">כל הרכישות של כרטיסים להגרלות</p>
+                </div>
             </div>
-            <div class="total-amount" style="min-width: 140px;">
-                <div class="amount-label" style="font-size: 0.75rem;">סה"כ רכישות</div>
-                <div class="amount-value" style="font-size: 1.8rem;">{{groupedPurchases.length}}</div>
+            <div class="hero-stats">
+                <div class="stat-pill">
+                    <i class="pi pi-list"></i>
+                    <div class="stat-pill-info">
+                        <span class="stat-pill-value">{{groupedPurchases.length}}</span>
+                        <span class="stat-pill-label">הזמנות</span>
+                    </div>
+                </div>
+                <div class="stat-pill">
+                    <i class="pi pi-ticket"></i>
+                    <div class="stat-pill-info">
+                        <span class="stat-pill-value">{{filteredPurchases.length}}</span>
+                        <span class="stat-pill-label">כרטיסים</span>
+                    </div>
+                </div>
+                <div class="stat-pill stat-pill-gold">
+                    <i class="pi pi-dollar"></i>
+                    <div class="stat-pill-info">
+                        <span class="stat-pill-value">{{calculateTotalRevenue() | currency:'ILS':'symbol':'1.0-0'}}</span>
+                        <span class="stat-pill-label">הכנסות</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Toolbar -->
-    <p-toolbar styleClass="mb-4">
-        <ng-template pTemplate="left">
-            <button pButton label="רענן" icon="pi pi-refresh" class="p-button-outlined" (click)="getAllPurchases()"></button>
-            <button pButton label="הורד דוח Excel" icon="pi pi-file-excel" class="p-button-success mr-2" (click)="generateSalesReport()" pTooltip="הורדת דוח כולל של כל המכירות בפורמט Excel"></button>
-        </ng-template>
-        <ng-template pTemplate="right">
-            <span class="p-input-icon-left mr-2">
-                <i class="pi pi-search"></i>
-                <input pInputText type="text" [(ngModel)]="searchText" placeholder="חפש לפי שם או מתנה..." (input)="filterPurchases()" />
-            </span>
-            <p-dropdown 
-                [(ngModel)]="filter.sortBy" 
-                [options]="sortOptions" 
-                optionLabel="label" 
+    <!-- ═══ TOOLBAR ═══ -->
+    <div class="toolbar-card">
+        <div class="toolbar-actions">
+            <button class="btn-dark-gold" (click)="getAllPurchases()">
+                <i class="pi pi-refresh"></i>
+                <span>רענן</span>
+            </button>
+            <button class="btn-dark-success" (click)="generateSalesReport()" title="הורדת דוח כולל של כל המכירות בפורמט Excel">
+                <i class="pi pi-file-excel"></i>
+                <span>הורד דוח Excel</span>
+            </button>
+        </div>
+        <div class="toolbar-filters">
+            <div class="search-wrap">
+                <i class="pi pi-search search-icon"></i>
+                <input class="dark-input" type="text" [(ngModel)]="searchText" placeholder="חפש לפי שם או מתנה..." (input)="filterPurchases()" />
+            </div>
+            <p-dropdown
+                [(ngModel)]="filter.sortBy"
+                [options]="sortOptions"
+                optionLabel="label"
                 optionValue="value"
                 placeholder="מיין לפי..."
                 (onChange)="getAllPurchases()"
-                styleClass="mr-2">
+                styleClass="dark-dropdown">
             </p-dropdown>
-        </ng-template>
-    </p-toolbar>
+        </div>
+    </div>
 
-    <!-- Grouped Purchases by Date -->
-    <div *ngFor="let group of groupedPurchases" class="date-group">
+    <!-- ═══ GROUPED PURCHASES ═══ -->
+    <div *ngFor="let group of groupedPurchases; let i = index" class="date-group" [style.animation-delay]="(i * 0.07) + 's'">
+
         <!-- Date Header -->
         <div class="date-header">
-            <div class="header-left">
-                <i class="pi pi-calendar"></i>
-                <span>{{group.date | date:'dd/MM/yyyy'}}</span>
-                <i class="pi pi-clock" style="margin-right: 1rem;"></i>
-                <span>{{group.date | date:'HH:mm'}}</span>
+            <div class="date-header-left">
+                <div class="date-badge">
+                    <i class="pi pi-calendar-plus"></i>
+                    <span class="date-text">{{group.date | date:'dd/MM/yyyy'}}</span>
+                    <span class="date-divider">|</span>
+                    <i class="pi pi-clock"></i>
+                    <span class="date-text">{{group.date | date:'HH:mm'}}</span>
+                </div>
             </div>
-            <span class="group-count">
-                 {{group.totalQuantity}} כרטיסים | סה"כ: {{group.totalAmount | currency:'ILS'}}
-            </span>
+            <div class="date-header-right">
+                <span class="date-stat-chip">
+                    <i class="pi pi-ticket"></i> {{group.totalQuantity}} כרטיסים
+                </span>
+                <span class="date-stat-chip date-stat-chip-gold">
+                    <i class="pi pi-dollar"></i> {{group.totalAmount | currency:'ILS':'symbol':'1.0-0'}}
+                </span>
+            </div>
         </div>
 
-        <!-- Purchases Table for this Date -->
-        <div class="purchase-card">
-            <p-table 
-                [value]="group.purchases" 
+        <!-- Table -->
+        <div class="table-card">
+            <p-table
+                [value]="group.purchases"
                 [tableStyle]="{'min-width': '50rem'}"
-                styleClass="p-datatable-striped">
-                
+                styleClass="purchases-table">
+
                 <ng-template pTemplate="header">
                     <tr>
-                        <th style="width: 80px;">
-                            <div class="header-content">#</div>
-                        </th>
-                        <th>
-                            <div class="header-content">מתנה</div>
-                        </th>
-                        <th>
-                            <div class="header-content">קונה</div>
-                        </th>
+                        <th style="width: 70px;">#</th>
+                        <th>מתנה</th>
+                        <th>קונה</th>
                         <th>פרטי יצירת קשר</th>
-                        <th style="width: 120px; text-align: center;">
-                            <div class="header-content">כמות</div>
-                        </th>
-                        <th style="width: 130px;">
-                            <div class="header-content">מחיר כרטיס</div>
-                        </th>
-                        <th style="width: 130px;">
-                            <div class="header-content">סה"כ</div>
-                        </th>
+                        <th style="width: 110px; text-align: center;">כמות</th>
+                        <th style="width: 130px;">מחיר כרטיס</th>
+                        <th style="width: 140px;">סה"כ</th>
                     </tr>
                 </ng-template>
 
-                <ng-template pTemplate="body" let-purchase>
-                    <tr>
+                <ng-template pTemplate="body" let-purchase let-rowIndex="rowIndex">
+                    <tr class="table-row">
                         <td>
-                            <span class="purchase-id">{{purchase.id}}</span>
+                            <span class="id-badge">{{purchase.id}}</span>
                         </td>
                         <td>
                             <div class="gift-cell">
-                                <img *ngIf="purchase.giftImage" 
-                                    [src]="purchase.giftImage" 
-                                    [alt]="purchase.giftName"
-                                    class="gift-thumbnail" />
-                                <div *ngIf="!purchase.giftImage" class="gift-thumbnail-placeholder">
-                                    <i class="pi pi-gift"></i>
+                                <div class="gift-img-wrap">
+                                    <img *ngIf="purchase.giftImage"
+                                        [src]="purchase.giftImage"
+                                        [alt]="purchase.giftName"
+                                        class="gift-thumbnail" />
+                                    <div *ngIf="!purchase.giftImage" class="gift-img-placeholder">
+                                        <i class="pi pi-gift"></i>
+                                    </div>
                                 </div>
-                                <span class="gift-name-cell">{{purchase.giftName}}</span>
+                                <span class="gift-name">{{purchase.giftName}}</span>
                             </div>
                         </td>
                         <td>
                             <div class="buyer-cell">
-                                <i class="pi pi-user"></i>
-                                <span>{{purchase.buyerName}}</span>
+                                <div class="buyer-avatar">{{purchase.buyerName?.charAt(0)}}</div>
+                                <span class="buyer-name">{{purchase.buyerName}}</span>
                             </div>
                         </td>
                         <td>
                             <div class="contact-cell">
-                                <span *ngIf="purchase.buyerEmail" class="contact-item">
+                                <span *ngIf="purchase.buyerEmail" class="contact-chip">
                                     <i class="pi pi-envelope"></i> {{purchase.buyerEmail}}
                                 </span>
-                                <span *ngIf="purchase.buyerPhone" class="contact-item">
+                                <span *ngIf="purchase.buyerPhone" class="contact-chip">
                                     <i class="pi pi-phone"></i> {{purchase.buyerPhone}}
                                 </span>
                             </div>
                         </td>
                         <td style="text-align: center;">
-                            <span class="quantity-badge">{{purchase.quantity}}</span>
+                            <span class="qty-badge">{{purchase.quantity}}</span>
                         </td>
                         <td>
-                            <span class="price-cell">{{purchase.pricePerTicket | currency:'ILS'}}</span>
+                            <span class="price-tag">{{purchase.pricePerTicket | currency:'ILS'}}</span>
                         </td>
                         <td>
-                            <span class="total-price-cell">{{purchase.totalPrice | currency:'ILS'}}</span>
+                            <span class="total-tag">{{purchase.totalPrice | currency:'ILS'}}</span>
                         </td>
                     </tr>
                 </ng-template>
@@ -135,24 +163,40 @@
         </div>
     </div>
 
-    <!-- Empty State -->
-    <div *ngIf="groupedPurchases.length === 0" class="purchase-card">
-        <div class="empty-state" style="padding: 4rem 2rem;">
-            <i class="pi pi-inbox"></i>
-            <h3>אין רכישות להצגה</h3>
-            <p>לא נמצאו רכישות במערכת</p>
+    <!-- ═══ EMPTY STATE ═══ -->
+    <div *ngIf="groupedPurchases.length === 0" class="empty-card">
+        <div class="empty-glow"></div>
+        <i class="pi pi-inbox empty-icon"></i>
+        <h3 class="empty-title">אין רכישות להצגה</h3>
+        <p class="empty-sub">לא נמצאו רכישות במערכת</p>
+    </div>
+
+    <!-- ═══ SUMMARY FOOTER ═══ -->
+    <div *ngIf="filteredPurchases.length > 0" class="summary-bar">
+        <div class="summary-bg-glow"></div>
+        <div class="summary-item">
+            <i class="pi pi-chart-bar"></i>
+            <div>
+                <span class="summary-val">{{groupedPurchases.length}}</span>
+                <span class="summary-lbl">הזמנות</span>
+            </div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+            <i class="pi pi-ticket"></i>
+            <div>
+                <span class="summary-val">{{filteredPurchases.length}}</span>
+                <span class="summary-lbl">כרטיסים</span>
+            </div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item summary-item-main">
+            <i class="pi pi-money-bill"></i>
+            <div>
+                <span class="summary-val-main">{{calculateTotalRevenue() | currency:'ILS':'symbol':'1.0-0'}}</span>
+                <span class="summary-lbl">סה"כ הכנסות</span>
+            </div>
         </div>
     </div>
 
-    <!-- Summary Footer -->
-    <div *ngIf="filteredPurchases.length > 0" class="purchase-card" style="margin-top: 1rem;">
-        <div class="table-summary">
-            <span class="summary-item">
-                <i class="pi pi-chart-line"></i>סה"כ  רכישות: {{groupedPurchases.length}}
-            </span>
-            <span class="summary-item total-revenue">
-                <i class="pi pi-money-bill"></i> סה"כ הכנסות: {{calculateTotalRevenue() | currency:'ILS'}}
-            </span>
-        </div>
-    </div>
 </div>
